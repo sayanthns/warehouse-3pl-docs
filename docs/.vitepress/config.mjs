@@ -109,7 +109,7 @@ export default withMermaid(defineConfig({
       ]
     },
     socialLinks: [
-      { icon: 'github', link: '#' }
+      { icon: 'github', link: 'https://github.com/sayanthns/warehouse_3pl' }
     ],
     footer: {
       message: 'Built on Frappe/ERPNext',

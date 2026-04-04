@@ -2,7 +2,7 @@
 
 Documentation site for the [Warehouse 3PL](https://github.com/sayanthns/warehouse_3pl) — a 3PL Warehouse Management System built on Frappe/ERPNext v15.
 
-**Live site:** https://docs-site-brown-six.vercel.app
+**Live site:** https://warehouse-3pl-docs.vercel.app
 
 ## Development
 

@@ -4,7 +4,7 @@
 
 Documentation site for the **Warehouse 3PL** Frappe/ERPNext app. Built with VitePress and deployed on Vercel.
 
-**Live URL:** https://docs-site-brown-six.vercel.app
+**Live URL:** https://warehouse-3pl-docs.vercel.app
 **App Repo:** https://github.com/sayanthns/warehouse_3pl
 
 ## Tech Stack

@@ -9,8 +9,11 @@ hero:
       text: Get Started
       link: /guide/overview
     - theme: alt
-      text: View Workflows
-      link: /guide/inbound-workflow
+      text: User Guide
+      link: /user/
+    - theme: alt
+      text: Live Demo
+      link: https://logistics.fateherp.com
 features:
   - icon: 📦
     title: Inbound Management
