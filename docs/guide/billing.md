@@ -24,12 +24,16 @@ Billing Transactions are append-only. They are never edited after creation. If a
 | **Pick** | Pick Task completed | Per unit picked | Selecting items from bins for an order |
 | **Pack** | Pack Task completed | Per order line | Packing items into cartons/pallets |
 | **Ship** | Pack Task completed | Per shipment | Generating Delivery Note, labeling, handoff to carrier |
-| **Storage** | Scheduled (daily/monthly) | Per pallet per day/month | Ongoing storage occupancy charge |
+| **Storage** | Manual entry | Per pallet | Ongoing storage occupancy charge |
 | **Returns** | Return Receiving | Per unit returned | Processing inbound customer returns |
 | **Special Handling** | Manual entry | Per occurrence | Non-standard services (re-labeling, kitting, etc.) |
 
 ::: info
 Putaway is not billed separately. Completing a Putaway Task moves the stock but does not create a Billing Transaction.
+:::
+
+::: warning
+The app has no job that calculates storage. Create storage Billing Transactions by hand, usually at month end. See [Storage Charges](/user/billing#storage-charges).
 :::
 
 ---
@@ -42,7 +46,7 @@ A Rate Card defines the per-activity rates for a specific client. See [Master Da
 
 When a billable activity is completed, the system looks up the rate as follows:
 
-1. Find the **active Rate Card** for the client (Effective From ≤ today, not expired)
+1. Find the **active Rate Card** for the client (Status Active, latest Effective From that is not after today)
 2. Find the row in the Rate Card matching both the **Activity Type** and the **UOM**: Per Unit for Receiving, Picking and Packing, Per Order for Shipping
 3. Create the Billing Transaction with the **Rate** from that row
 4. If there is no matching row, or its rate and minimum charge are both 0, no Billing Transaction is created
@@ -67,8 +71,8 @@ Rate Cards are versioned by **Effective From** date. To update rates for a clien
 
 1. Create a new Rate Card with the new rates
 2. Set the **Effective From** to the date the new rates take effect
-3. Submit the new Rate Card
-4. The old Rate Card remains valid for transactions before the new effective date
+3. Set the **Status** to Active and save
+4. Leave the old Rate Card Active until the new one starts, then set it to **Expired** by hand. The app never changes the status itself
 
 ---
 

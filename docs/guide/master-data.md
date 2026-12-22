@@ -214,7 +214,7 @@ A Rate Card defines the service rates charged to a specific client. Each billabl
 | Pick | Picking units for an order | Per unit |
 | Pack | Packing picked goods | Per order line |
 | Ship | Generating Delivery Note + handoff | Per shipment |
-| Storage | Monthly storage fee | Per pallet/day |
+| Storage | Monthly storage fee, [added by hand](/user/billing#storage-charges) | Per pallet |
 | Returns | Processing inbound returns | Per unit |
 
 ### How to Create
@@ -227,7 +227,7 @@ A Rate Card defines the service rates charged to a specific client. Each billabl
    - **Rate**: charge amount
    - **Minimum Charge** (optional): least amount billed per month when the activity is used. See [Monthly Minimum Charge](/guide/billing#monthly-minimum-charge)
    - **UOM**: unit of measure (Per Unit, Per Order, Per Pallet, etc.)
-5. Save and submit the Rate Card
+5. Set **Status** to Active and save. A Draft card is not used for billing
 6. Go back to the Customer record and link this Rate Card as **Default Rate Card**
 
 ![Rate Cards](/screenshots/user_ratecard_list.jpg)
@@ -244,4 +244,4 @@ If the client has no active Rate Card, or the Rate Card has no row for the activ
 | Pick | $0.35 | Per Unit |
 | Pack | $1.50 | Per Unit |
 | Ship | $5.00 | Per Order |
-| Storage | $15.00 | Pallet/Month |
+| Storage | $15.00 | Per Pallet |

@@ -4,7 +4,7 @@
 
 A **Billing Transaction** is a record of a chargeable activity. Every time something happens in the warehouse that costs money -- receiving goods, picking an order, packing a shipment -- the system creates a billing transaction.
 
-You do not create billing transactions by hand. They are created automatically as warehouse work happens.
+Charges for receiving, picking, packing and shipping are created automatically as the work happens. Only [storage](#storage-charges) and special charges are added by hand.
 
 ## When Are Billing Transactions Created?
 
@@ -14,7 +14,7 @@ You do not create billing transactions by hand. They are created automatically a
 | A [pick task](/user/pick-pack) is completed | **Picking** charge |
 | A [pack task](/user/pick-pack) is completed | **Packing** charge |
 | An order is shipped | **Shipping** charge |
-| Monthly storage is calculated | **Storage** charge |
+| You add it by hand each month | **[Storage](#storage-charges)** charge |
 
 ## How to View Billing Transactions
 
@@ -75,15 +75,19 @@ To see the total charges for a client over a period, filter the list by client a
 
 ## Storage Charges
 
-Storage charges work differently from other charges:
+The system does not create storage charges. Add them by hand, usually once at the end of each month:
 
-- **Other charges** (receiving, picking, packing, shipping) are created instantly when the activity happens
-- **Storage charges** are calculated periodically (usually monthly) based on how much space a client's goods occupy
+1. Work out how many pallets the client stored that month. The [stock reports](/user/reports) show what is in stock
+2. Open **Billing Transaction List** and click **+ Add Billing Transaction**
+3. Select the **Client** and set **Activity Type** to "Storage"
+4. Set **Transaction Date** to the last day of the month
+5. Enter the number of pallets in **Qty**, set **UOM** to "Per Pallet", and enter the storage **Rate** from the client's rate card
+6. Click **Save**. The system calculates the amount
 
-Storage is typically charged per pallet per month. If a client has 50 pallets stored all month at $15/pallet, the monthly storage charge is $750.
+Example: a client stored 50 pallets all month at $15 per pallet. The storage charge is 50 x $15 = $750.
 
-::: info What happens behind the scenes
-Storage billing runs as a scheduled process, usually at the end of each month. It counts the pallets (or other units) stored for each client and creates billing transactions based on the storage rate in their rate card.
+::: tip
+If the client has a [monthly minimum](/user/rate-card#monthly-minimum-charge) for storage, add the storage charge before the 1st. Without a storage charge in the month, the minimum is not applied.
 :::
 
 ## Common Questions
@@ -104,7 +108,7 @@ Billing transactions are linked to their source documents. If the source documen
 
 ### Can I create a billing transaction by hand?
 
-Yes, if you need to add a special charge (like a handling fee or surcharge), you can create a billing transaction manually. But for standard activities, always let the system create them automatically.
+Yes, if you need to add a special charge (like a handling fee or surcharge), you can create a billing transaction manually. [Storage charges](#storage-charges) are also added by hand. For receiving, picking, packing and shipping, let the system create them automatically.
 
 ::: warning
 If a client's rate card is missing or inactive, the system does not create billing transactions, so the work goes unbilled. The person completing the work sees an orange **Charge not created** message and should tell the billing team. Check the [Rate Card](/user/rate-card) page to make sure each active client has an active rate card that covers every activity.

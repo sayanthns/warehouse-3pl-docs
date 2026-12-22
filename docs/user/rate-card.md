@@ -45,7 +45,7 @@ Here are the common activity types:
 | Activity Type | What It Means | Example Rate |
 |---|---|---|
 | **Receiving** | Charged when goods arrive at the warehouse | $0.50 per unit |
-| **Storage** | Charged monthly for space used in the warehouse | $15.00 per pallet per month |
+| **Storage** | Charged for space used in the warehouse. [Added by hand](/user/billing#storage-charges) each month | $15.00 per pallet per month |
 | **Picking** | Charged when items are picked from bins for an order | $0.35 per unit |
 | **Packing** | Charged when items are packed into boxes/cartons | $0.25 per unit |
 | **Shipping** | Charged for each order that ships out | $5.00 per order |
@@ -57,21 +57,21 @@ Here is what a complete rate card might look like:
 | Activity Type | UOM | Rate |
 |---|---|---|
 | Receiving | Per Unit | $0.50 |
-| Storage | Per Pallet / Month | $15.00 |
+| Storage | Per Pallet | $15.00 |
 | Picking | Per Unit | $0.35 |
 | Packing | Per Unit | $0.25 |
 | Shipping | Per Order | $5.00 |
 
 ### Step 5: Activate the Rate Card
 
-Set the **Status** field to **Active**. Only one rate card per client can be active at a time.
+Set the **Status** field to **Active**. The system uses the active card with the latest **Effective From** date that has already started.
 
 ### Step 6: Save
 
 Click **Save** (Ctrl+S).
 
 ::: tip
-You can create a new rate card for a client without deleting the old one. Just set the new one to "Active" and the old one will automatically become "Inactive". This keeps a history of past pricing.
+To change prices, create a new rate card with a new **Effective From** date and set it to "Active". Keep the old card, so you have a history of past pricing. The old card's status does not change by itself: leave it "Active" until the new card starts, then set it to "Expired" by hand.
 :::
 
 ::: warning
@@ -87,7 +87,7 @@ When warehouse activities happen, the system automatically looks up the rate:
 3. Receiving rate is $0.50 per unit
 4. System creates a billing transaction: 680 x $0.50 = $340.00
 
-You do not need to do anything -- it is all automatic. See [Billing & Charges](/user/billing) for more details.
+You do not need to do anything for receiving, picking, packing and shipping. Only storage is added by hand. See [Billing & Charges](/user/billing) for more details.
 
 ## Monthly Minimum Charge
 
