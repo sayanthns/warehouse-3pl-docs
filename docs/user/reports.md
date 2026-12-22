@@ -20,7 +20,7 @@ The **Stock Balance** report shows the current quantity of each item in each war
    - **From Date / To Date** -- Set the date range
 3. Click **Refresh** to load the data
 
-![Stock Balance](/screenshots/user_report_stock_balance.png)
+![Stock Balance](/screenshots/user_report_stock_balance.jpg)
 
 The report shows:
 
@@ -53,7 +53,7 @@ The **Stock Ledger** report shows every stock movement -- every time items enter
    - **From Date / To Date** -- Set the date range
 3. Click **Refresh** to load the data
 
-![Stock Ledger](/screenshots/user_report_stock_ledger.png)
+![Stock Ledger](/screenshots/user_report_stock_ledger.jpg)
 
 The report shows:
 
@@ -128,7 +128,7 @@ A **Delivery Note** is a record of goods that have been shipped out of the wareh
    - **Date** -- See shipments for a specific period
    - **Status** -- Draft, Submitted, Cancelled
 
-![Delivery Notes](/screenshots/user_dn_list.png)
+![Delivery Notes](/screenshots/user_dn_list.jpg)
 
 Each Delivery Note shows:
 - **Customer** -- Who the goods were shipped to

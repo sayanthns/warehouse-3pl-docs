@@ -16,7 +16,7 @@ Before you can receive goods, create orders, or charge for services, you need a 
 
 Go to the search bar at the top of the screen. Type **Customer** and click on **Customer List**.
 
-![Client List](/screenshots/user_client_list.png)
+![Client List](/screenshots/user_client_list.jpg)
 
 ### Step 2: Click "Add Customer"
 
@@ -31,11 +31,11 @@ Fill in the following fields:
 
 ### Step 4: Enable 3PL features
 
-Scroll down to the 3PL section and check the box:
+On the **Details** tab, check the box:
 
 - **Is 3PL Client** -- Check this box. This turns on all the 3PL features for this customer.
 
-Once you check this box, new fields appear:
+Then scroll down to **3PL Client Settings** and fill in:
 
 - **Client Code** -- A short code for this client. Keep it 2-4 letters. Example: "FF" for FreshFoods. This code is used in reports and labels.
 - **Default Temperature Zone** -- What temperature zone their goods usually need. Options:
@@ -47,7 +47,7 @@ Once you check this box, new fields appear:
   - **Active** -- Fully operational, receiving and shipping goods
   - **Suspended** -- Temporarily paused (e.g., unpaid bills)
 
-![Client Form](/screenshots/user_client_form.png)
+![Client Form](/screenshots/user_client_form.jpg)
 
 ### Step 5: Set carrier preferences (optional)
 
@@ -59,7 +59,7 @@ If the client prefers certain shipping carriers, you can set them here:
 
 Click the **Save** button (Ctrl+S) to save the client record.
 
-![New Client](/screenshots/user_client_new.png)
+![New Client](/screenshots/user_client_new.jpg)
 
 ::: tip
 After creating a client, you will want to set up these items next:

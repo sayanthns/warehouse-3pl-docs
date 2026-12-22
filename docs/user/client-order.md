@@ -30,7 +30,7 @@ This links the order to the job, so billing and stock show up in the Job's P&L d
 
 Type **Client Order** in the search bar and click on **Client Order List**.
 
-![Order List](/screenshots/user_order_list.png)
+![Order List](/screenshots/user_order_list.jpg)
 
 ### Step 2: Click "Add Client Order"
 
@@ -59,7 +59,7 @@ In the items table, click **Add Row** for each product to ship:
 
 Repeat for each item in the order.
 
-![Order Form](/screenshots/user_order_form.png)
+![Order Form](/screenshots/user_order_form.jpg)
 
 ### Step 5: Save and Submit
 

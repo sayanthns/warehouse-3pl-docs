@@ -1,8 +1,10 @@
 # Billing & Pricing
 
-The Warehouse 3PL billing system is activity-based: every warehouse operation automatically generates a **Billing Transaction** record that captures the service performed, the quantity, and the charge. This creates a complete, auditable log of all billable events that can be rolled up into client invoices.
+The Warehouse 3PL billing system is activity-based: each billable warehouse operation automatically generates a **Billing Transaction** record that captures the service performed, the quantity, and the charge. This creates a complete, auditable log of all billable events that can be rolled up into client invoices.
 
 ## How Billing Works
+
+<FlowMap name="charge" />
 
 <Flow name="charge" />
 
@@ -19,13 +21,16 @@ Billing Transactions are append-only. They are never edited after creation. If a
 | Activity Type | Triggered By | Billing Unit | Description |
 |---------------|-------------|-------------|-------------|
 | **Receiving** | Receiving submitted | Per unit received | Unloading, counting, and checking inbound goods |
-| **Putaway** | Putaway Task completed | Per unit put away | Moving goods from staging to storage bins |
 | **Pick** | Pick Task completed | Per unit picked | Selecting items from bins for an order |
 | **Pack** | Pack Task completed | Per order line | Packing items into cartons/pallets |
 | **Ship** | Pack Task completed | Per shipment | Generating Delivery Note, labeling, handoff to carrier |
 | **Storage** | Scheduled (daily/monthly) | Per pallet per day/month | Ongoing storage occupancy charge |
 | **Returns** | Return Receiving | Per unit returned | Processing inbound customer returns |
 | **Special Handling** | Manual entry | Per occurrence | Non-standard services (re-labeling, kitting, etc.) |
+
+::: info
+Putaway is not billed separately. Completing a Putaway Task moves the stock but does not create a Billing Transaction.
+:::
 
 ---
 
@@ -76,7 +81,7 @@ Each Billing Transaction record captures:
 | Invoice | Link to Invoice (populated when invoiced) |
 | Status | Pending / Invoiced / Cancelled |
 
-![Billing Transaction List](/screenshots/14_billing_list.png)
+![Billing Transaction List](/screenshots/user_billing_list.jpg)
 
 ### Filtering and Review
 
@@ -133,7 +138,6 @@ The test dataset ships with activity data for TechGear Inc. Here is a sample mon
 | Date | Activity | Qty | Rate | Amount |
 |------|----------|-----|------|--------|
 | Jan 5 | Receiving | 680 units | $0.50 | $340.00 |
-| Jan 5 | Putaway | 680 units | $0.25 | $170.00 |
 
 ### Outbound Activity
 
@@ -156,10 +160,10 @@ The test dataset ships with activity data for TechGear Inc. Here is a sample mon
 
 | Category | Amount |
 |----------|--------|
-| Inbound (Receiving + Putaway) | $510.00 |
+| Inbound (Receiving) | $340.00 |
 | Outbound (Pick + Pack + Ship) | $31.50 |
 | Storage | $217.00 |
-| **Total Due** | **$758.50** |
+| **Total Due** | **$588.50** |
 
 ---
 

@@ -22,7 +22,7 @@ You do not create billing transactions by hand. They are created automatically a
 
 Type **Billing Transaction** in the search bar and click on **Billing Transaction List**.
 
-![Billing List](/screenshots/user_billing_list.png)
+![Billing List](/screenshots/user_billing_list.jpg)
 
 ### Step 2: Filter the list
 

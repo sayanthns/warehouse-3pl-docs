@@ -30,7 +30,7 @@ This links the ASN to the job, so everything shows up in the Job's dashboard.
 
 Type **ASN** in the search bar and click on **ASN List**.
 
-![ASN List](/screenshots/user_asn_list.png)
+![ASN List](/screenshots/user_asn_list.jpg)
 
 ### Step 2: Click "Add ASN"
 
@@ -54,7 +54,7 @@ In the items table, click **Add Row** for each product in the shipment:
 
 Repeat for each item in the shipment.
 
-![ASN Form](/screenshots/user_asn_form.png)
+![ASN Form](/screenshots/user_asn_form.jpg)
 
 ### Step 5: Save and Submit
 
@@ -62,7 +62,7 @@ Repeat for each item in the shipment.
 2. Review all the details
 3. Click **Submit** to confirm the ASN
 
-![New ASN](/screenshots/user_asn_new.png)
+![New ASN](/screenshots/user_asn_new.jpg)
 
 ::: tip
 You can save a draft ASN and come back to finish it later. Only click **Submit** when you are sure all details are correct.

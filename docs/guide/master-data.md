@@ -36,7 +36,7 @@ A 3PL client is a standard ERPNext **Customer** with the `is_3pl_client` flag en
 | Client Code | Yes | Short 4–6 char code, used in document IDs |
 | Default Rate Card | No | Link after Rate Card is created |
 
-![Client Form](/screenshots/03_customer_form.png)
+![Client Form](/screenshots/user_client_form.jpg)
 
 ::: warning
 The **Is 3PL Client** checkbox must be enabled, or the customer will not appear in Client Order, ASN, and Billing Transaction selectors.
@@ -107,7 +107,7 @@ graph TD
 6. Set **Temperature Zone** if this location has special conditions
 7. Set **Max Weight** and **Max Volume** for capacity planning (optional)
 
-![Warehouse Locations](/screenshots/17_warehouse_location.png)
+![Warehouse Locations](/screenshots/user_location_list.jpg)
 
 ::: tip
 For bulk floor locations, leave Rack/Level/Bin blank and set Location Type to "Floor". These are used for pallet storage.
@@ -190,7 +190,7 @@ Policies resolve from most specific to least specific:
 4. Configure the policy fields (see [Policy Engine reference](/guide/policy-engine))
 5. Save and submit
 
-![Inventory Policy](/screenshots/16_inventory_policy.png)
+![Inventory Policy](/screenshots/user_policy_form.jpg)
 
 ::: tip
 Leave the **Client** field blank to create a system-wide default policy. All specific policies override the default for matched dimensions.
@@ -204,14 +204,13 @@ At least one Inventory Policy must exist (the system default) before submitting 
 
 ## Step 7: Create Rate Card
 
-A Rate Card defines the service rates charged to a specific client. Every activity that the warehouse performs is logged as a Billing Transaction, which looks up the rate from the client's Rate Card.
+A Rate Card defines the service rates charged to a specific client. Each billable activity is logged as a Billing Transaction, which looks up the rate from the client's Rate Card.
 
 ### Activity Types
 
 | Activity | Description | Typical Unit |
 |----------|-------------|-------------|
 | Receiving | Unloading and checking inbound goods | Per unit |
-| Putaway | Moving goods to storage bins | Per unit |
 | Pick | Picking units for an order | Per unit |
 | Pack | Packing picked goods | Per order line |
 | Ship | Generating Delivery Note + handoff | Per shipment |
@@ -230,7 +229,7 @@ A Rate Card defines the service rates charged to a specific client. Every activi
 5. Save and submit the Rate Card
 6. Go back to the Customer record and link this Rate Card as **Default Rate Card**
 
-![Rate Cards](/screenshots/15_rate_card_list.png)
+![Rate Cards](/screenshots/user_ratecard_list.jpg)
 
 ::: info
 If a client has no Rate Card, or if an activity type is not found in the Rate Card, the Billing Transaction will be created with a zero rate and flagged for manual review.
@@ -241,7 +240,6 @@ If a client has no Rate Card, or if an activity type is not found in the Rate Ca
 | Activity | Rate | UOM |
 |----------|------|-----|
 | Receiving | $0.50 | Each |
-| Putaway | $0.25 | Each |
 | Pick | $0.35 | Each |
 | Pack | $1.50 | Order Line |
 | Ship | $5.00 | Shipment |

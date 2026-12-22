@@ -2,7 +2,7 @@
 
 Warehouse 3PL is a third-party logistics (3PL) warehouse management system built as a custom Frappe app on top of ERPNext. It extends ERPNext's Stock module with a full set of 3PL-specific doctypes, workflows, and automation to manage multi-client warehouse operations from a single platform.
 
-![Workspace](/screenshots/01_workspace.png)
+![Workspace](/screenshots/user_workspace.jpg)
 
 ## What is a 3PL?
 
@@ -114,13 +114,19 @@ graph TD
 
 ### Inbound
 
+<FlowMap name="inbound" />
+
 <Flow name="inbound" />
 
 ### Outbound
 
+<FlowMap name="outbound" />
+
 <Flow name="outbound" />
 
 ### Billing
+
+<FlowMap name="charge" />
 
 <Flow name="charge" />
 

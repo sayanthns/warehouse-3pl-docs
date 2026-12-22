@@ -4,6 +4,8 @@ This page explains how the entire Warehouse 3PL system works from start to finis
 
 ## The Big Picture
 
+<FlowMap name="endToEnd" />
+
 <Flow name="endToEnd" />
 
 <a href="/downloads/WMS-Workflow-Flowchart.pdf" download>Download this flow as a one-page PDF</a>
@@ -23,7 +25,7 @@ Before any warehouse activity can happen, a manager must configure five things. 
 | 3 | **Map Client SKUs** | Client Item list | Link client's SKU codes to internal ERPNext Items |
 | 4 | **Set Up Warehouses** | Warehouse list | Create zones (Frozen, Ambient, etc.) with Locations (bins) |
 | 5 | **Create Inventory Policy** | Inventory Policy | Set FIFO/FEFO/LIFO, putaway strategy, QC rules per client |
-| 6 | **Create Rate Card** | Rate Card | Set per-activity rates: receiving, putaway, pick, pack, ship, storage |
+| 6 | **Create Rate Card** | Rate Card | Set per-activity rates: receiving, pick, pack, ship, storage |
 | 7 | **Link Rate Card to Client** | Customer form | Set "Active Rate Card" field on the customer |
 
 ::: info
@@ -67,6 +69,8 @@ graph LR
 
 When a client's supplier ships goods to your warehouse:
 
+<FlowMap name="inbound" />
+
 <Flow name="inbound" />
 
 ### Step-by-step
@@ -81,7 +85,6 @@ When a client's supplier ships goods to your warehouse:
 | | | | Billing Transaction logged (receiving fee) |
 | | | | ASN status updated |
 | 5 | Operator | Open Putaway Task, move goods to bin, Mark Complete | Stock Entry (transfer) created |
-| | | | Billing Transaction logged (putaway fee) |
 
 ::: tip Key automation
 Submitting a Receiving is the trigger for everything — stock entry, putaway tasks, and billing all happen automatically in one click.
@@ -92,6 +95,8 @@ Submitting a Receiving is the trigger for everything — stock entry, putaway ta
 ## Phase 4: Outbound — Shipping Orders
 
 When a client wants goods shipped to their customer:
+
+<FlowMap name="outbound" />
 
 <Flow name="outbound" />
 
@@ -111,19 +116,20 @@ When a client wants goods shipped to their customer:
 
 ## Phase 5: Billing
 
-Every warehouse activity automatically creates a **Billing Transaction** — a single charge record.
+Each billable activity automatically creates a **Billing Transaction** — a single charge record. Putaway is not billed separately.
 
 ### What gets billed automatically
 
 | Activity | When it's logged | Rate from |
 |----------|-----------------|-----------|
 | **Receiving** | Receiving submitted | Rate Card → Receiving rate × qty |
-| **Putaway** | Putaway Task completed | Rate Card → Putaway rate × qty |
 | **Picking** | Pick Task completed | Rate Card → Pick rate × qty |
 | **Packing** | Pack Task completed | Rate Card → Pack rate × per order |
 | **Shipping** | Pack Task completed | Rate Card → Ship rate × per shipment |
 
 ### How billing flows
+
+<FlowMap name="charge" />
 
 <Flow name="charge" />
 
@@ -134,10 +140,10 @@ Open the Job Record → **Financials** tab → Click **Fetch Linked Vouchers** t
 | Voucher Type | Voucher No | Amount |
 |-------------|-----------|--------|
 | Billing Transaction | BT-00001 | $150.00 (Receiving) |
-| Billing Transaction | BT-00002 | $85.00 (Putaway) |
-| Billing Transaction | BT-00003 | $100.00 (Pick) |
-| Billing Transaction | BT-00004 | $100.00 (Pack + Ship) |
-| **Total Revenue** | | **$435.00** |
+| Billing Transaction | BT-00002 | $50.00 (Pick) |
+| Billing Transaction | BT-00003 | $100.00 (Pack) |
+| Billing Transaction | BT-00004 | $50.00 (Ship) |
+| **Total Revenue** | | **$350.00** |
 
 ---
 

@@ -96,7 +96,7 @@ export const flows = {
       ] },
       { name: 'Day 2', note: 'Receiving', tone: 'inbound', steps: [
         { icon: 'receive', title: 'Truck arrives, submit Receiving', text: 'Created from the ASN', auto: ['680 units in staging at $0', '2 putaway tasks', 'Receiving fee $150.00'] },
-        { icon: 'putaway', title: 'Complete putaway', text: 'Widget-A to A-03-02, Gadget-B to B-01-04', auto: ['Putaway fee $85.00'] },
+        { icon: 'putaway', title: 'Complete putaway', text: 'Widget-A to A-03-02, Gadget-B to B-01-04', auto: ['Stock moved to the bins'] },
       ] },
       { name: 'Day 3', note: 'Shipping', tone: 'outbound', steps: [
         { icon: 'order', title: 'Create the client order', text: '50 × Widget-A to Customer XYZ' },
@@ -105,7 +105,7 @@ export const flows = {
         { icon: 'pack', title: 'Complete the pack', auto: ['Delivery note', 'Pack and ship fee $150.00'] },
       ] },
       { name: 'Result', note: 'On the job record', tone: 'billing', steps: [
-        { icon: 'report', title: 'Open the job overview', auto: ['In 680, out 50, balance 630', 'Revenue $435, profit $435 (100%)'] },
+        { icon: 'report', title: 'Open the job overview', auto: ['In 680, out 50, balance 630', 'Revenue $350, profit $350 (100%)'] },
       ] },
     ],
   },

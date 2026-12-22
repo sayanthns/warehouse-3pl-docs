@@ -8,6 +8,8 @@ All inbound documents (ASN, Receiving, Putaway) can be linked to a [Warehouse Jo
 
 ## Flow Diagram
 
+<FlowMap name="inboundJob" />
+
 <Flow name="inboundJob" />
 
 ---
@@ -47,7 +49,7 @@ An **Advance Shipment Notice (ASN)** is created before goods physically arrive. 
 | Reference Number | No | Client's PO or shipment reference |
 | Items | Yes | Expected line items with quantities |
 
-![ASN Form](/screenshots/05_asn_form.png)
+![ASN Form](/screenshots/user_asn_form.jpg)
 
 ::: tip
 If you receive EDI 856 (ASN) messages from clients, they can be imported directly into the ASN doctype via the REST API. The `client_sku` field resolves to the internal item via Client Item mapping.
@@ -102,7 +104,7 @@ A **Billing Transaction** is automatically created for the Receiving activity:
 - Rate: looked up from client's Rate Card
 - Amount: Qty × Rate
 
-![Receiving Form](/screenshots/07_receiving_form.png)
+![Receiving Form](/screenshots/user_receiving_form.jpg)
 
 ::: warning
 Once submitted, the Receiving cannot be edited. If you need to correct quantities, create an Amendment or a separate Receiving for the difference. The ASN status will update automatically.
@@ -135,7 +137,7 @@ Once submitted, the Receiving cannot be edited. If you need to correct quantitie
 6. Set the **Actual Destination** if different from suggested
 7. Click **Mark Complete**
 
-![Putaway Task List](/screenshots/08_putaway_list.png)
+![Putaway Task List](/screenshots/user_putaway_list.jpg)
 
 ### What Happens on Complete
 
@@ -146,7 +148,8 @@ When an operator marks a Putaway Task as Complete:
    - To: Final bin's Warehouse
    - Valuation: $0
 2. The Receiving is checked — if all putaway tasks are complete, the Receiving status updates to **Put Away**
-3. A Billing Transaction is created for the Putaway activity
+
+No Billing Transaction is created at this step. The inbound charge is logged when the Receiving is submitted.
 
 ::: tip
 If the operator cannot put goods to the suggested bin (e.g., bin is full), they can override the destination. The system will record the actual location and update stock accordingly.

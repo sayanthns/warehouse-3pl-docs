@@ -139,7 +139,7 @@ The **Stock Balance** report shows current on-hand inventory per client, item, a
 3. Filter by **Item** or **Item Group** to narrow to specific products
 4. Filter by **Warehouse** or **Zone** to see specific locations
 
-![Stock Balance](/screenshots/18_stock_balance.png)
+![Stock Balance](/screenshots/user_report_stock_balance.jpg)
 
 ### What You Can See
 
@@ -181,7 +181,7 @@ The **Stock Ledger** shows every stock transaction — receipts, transfers, pick
    - **From Date / To Date**: date range
 3. For 3PL-specific context, also filter by **3PL Reference** (links back to Receiving, Pick Task, etc.)
 
-![Stock Ledger](/screenshots/19_stock_ledger.png)
+![Stock Ledger](/screenshots/user_report_stock_ledger.jpg)
 
 ### Reading the Stock Ledger
 

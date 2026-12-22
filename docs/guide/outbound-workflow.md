@@ -8,6 +8,8 @@ All outbound documents (Client Order, Wave, Pick Task, Pack Task, Delivery Note)
 
 ## Flow Diagram
 
+<FlowMap name="outboundJob" />
+
 <Flow name="outboundJob" />
 
 ---
@@ -44,7 +46,7 @@ A **Client Order** is the 3PL's equivalent of a sales order — it represents a 
 | Priority | No | Normal / Rush / Critical |
 | Items | Yes | Line items with qty |
 
-![Client Order Form](/screenshots/10_client_order_form.png)
+![Client Order Form](/screenshots/user_order_form.jpg)
 
 ### On Submit: Inventory Allocation
 
@@ -88,7 +90,7 @@ A **Wave** groups multiple Client Orders together for efficient batch picking. I
 4. Review the wave summary — total lines, total units, total orders
 5. Save the Wave
 
-![Wave List](/screenshots/11_wave_list.png)
+![Wave List](/screenshots/user_wave_list.jpg)
 
 ::: tip
 Group orders by zone (all Zone A orders in one wave) or by carrier cutoff (all FedEx 3pm orders together). This minimizes picker travel and ensures orders ship on time.
@@ -139,7 +141,7 @@ The Release action is irreversible. Once released, the wave's order list is lock
 6. Check the bin label against the task
 7. Click **Mark Complete**
 
-![Pick Task List](/screenshots/12_pick_task_list.png)
+![Pick Task List](/screenshots/user_pick_list.jpg)
 
 ### Short Picks
 
@@ -176,7 +178,7 @@ A **Pack Task** instructs the packer to verify, consolidate, and package the pic
    - **Tracking Numbers** (entered after label generation)
 5. Click **Complete Pack Task**
 
-![Pack Task List](/screenshots/13_pack_task_list.png)
+![Pack Task List](/screenshots/user_pack_list.jpg)
 
 ### What Happens on Complete Pack
 

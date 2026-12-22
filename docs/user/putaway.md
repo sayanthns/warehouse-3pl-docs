@@ -21,7 +21,7 @@ The system uses the [Inventory Policy](/user/inventory-policy) to decide which b
 
 Type **Putaway Task** in the search bar and click on **Putaway Task List**.
 
-![Putaway List](/screenshots/user_putaway_list.png)
+![Putaway List](/screenshots/user_putaway_list.jpg)
 
 ### Step 2: Filter for pending tasks
 

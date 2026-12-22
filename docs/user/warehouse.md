@@ -39,7 +39,7 @@ The top-level warehouse is your building. Under it, you create zones for each ar
 
 Type **Warehouse** in the search bar and click on **Warehouse List**.
 
-![Warehouses](/screenshots/user_warehouse_list.png)
+![Warehouses](/screenshots/user_warehouse_list.jpg)
 
 #### Step 2: Click "Add Warehouse"
 
@@ -100,7 +100,7 @@ The naming system makes it easy to find any location in the warehouse. Start fro
 
 Type **Warehouse Location** in the search bar and click on **Warehouse Location List**.
 
-![Locations](/screenshots/user_location_list.png)
+![Locations](/screenshots/user_location_list.jpg)
 
 #### Step 2: Click "Add Warehouse Location"
 

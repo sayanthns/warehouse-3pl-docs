@@ -16,7 +16,7 @@ Rate cards let the system automatically calculate charges. When a warehouse work
 
 Type **Rate Card** in the search bar and click on **Rate Card List**.
 
-![Rate Card List](/screenshots/user_ratecard_list.png)
+![Rate Card List](/screenshots/user_ratecard_list.jpg)
 
 ### Step 2: Click "Add Rate Card"
 

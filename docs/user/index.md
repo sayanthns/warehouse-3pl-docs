@@ -35,11 +35,15 @@ Whether you work on the warehouse floor, in the office, or manage operations, th
 
 Every warehouse operation follows this flow. The **Warehouse Job Record** sits at the center, connecting all the pieces together:
 
+<FlowMap name="endToEnd" />
+
 <Flow name="endToEnd" />
 
 <a href="/downloads/WMS-Workflow-Flowchart.pdf" download>Download this flow as a one-page PDF</a>
 
 ## Typical Day-to-Day Workflow
+
+<FlowMap name="day" />
 
 <Flow name="day" />
 

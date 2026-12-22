@@ -91,3 +91,35 @@
 .mermaid svg :is(.nodeLabel, .edgeLabel, .cluster-label, .label) { color: var(--vp-c-text-1) !important; fill: var(--vp-c-text-1) !important; }
 .mermaid svg :is(.edgeLabel, .edgeLabel p, .labelBkg) { background-color: var(--vp-c-bg) !important; }
 .mermaid svg :is(.flowchart-link, .relationshipLine) { stroke: var(--vp-c-text-3) !important; }
+
+/* Workflow diagram */
+.vp-doc .map { margin: 24px 0 32px; }
+.map-scroll { overflow-x: auto; border-radius: 4px; }
+.map-scroll:focus-visible { outline: 2px solid var(--flow-inbound); outline-offset: 4px; }
+.map svg { display: block; }
+.map-scroll > svg { width: 100%; min-width: 620px; height: auto; font-family: var(--vp-font-family-base); }
+.map-row[data-tone='setup'] { --tone: var(--flow-setup); }
+.map-row[data-tone='inbound'] { --tone: var(--flow-inbound); }
+.map-row[data-tone='outbound'] { --tone: var(--flow-outbound); }
+.map-row[data-tone='billing'] { --tone: var(--flow-billing); }
+.map-name { fill: var(--tone); font-size: 15px; font-weight: 600; }
+.map-edge { fill: none; stroke: var(--vp-c-text-3); stroke-width: 1.75; }
+.map-head { fill: var(--vp-c-text-3); }
+.map-node { color: var(--tone); }
+.map-node > rect { fill: color-mix(in srgb, var(--tone) 12%, var(--vp-c-bg)); stroke: var(--tone); stroke-width: 1.5; }
+.map-node.auto > rect { fill: var(--vp-c-bg); stroke-dasharray: 5 4; }
+.map-title { fill: var(--vp-c-text-1); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.map-sub { fill: var(--vp-c-text-2); font-size: 12.5px; text-anchor: middle; }
+.map-title.start, .map-sub.start { text-anchor: start; }
+.vp-doc a.map-node { color: var(--tone); text-decoration: none; transition: none; }
+a.map-node:hover > rect { stroke-width: 2.5; }
+a.map-node:active > rect { fill: color-mix(in srgb, var(--tone) 24%, var(--vp-c-bg)); }
+a.map-node:focus-visible { outline: none; }
+a.map-node:focus-visible > rect { stroke: var(--vp-c-text-1); stroke-width: 3; }
+.map-charge { color: var(--flow-billing); }
+.map-charge > circle { fill: var(--vp-c-bg); stroke: var(--flow-billing); stroke-width: 1.25; }
+.map figcaption { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; font-size: 14px; color: var(--vp-c-text-2); }
+.map figcaption span { display: inline-flex; align-items: center; gap: 8px; }
+.map-key { display: inline-grid; place-items: center; width: 20px; height: 20px; }
+.map-key.auto { height: 14px; border: 1.5px dashed var(--vp-c-text-2); border-radius: 4px; }
+.map-key.charge { color: var(--flow-billing); border: 1.25px solid currentColor; border-radius: 50%; }

@@ -47,7 +47,7 @@ This is the most important setting. It controls which stock gets picked first.
 - **FEFO (First Expiry, First Out)** -- The stock closest to expiry ships first. Essential for food, medicine, and anything perishable. If one batch expires June 1 and another expires July 15, the June 1 batch ships first.
 - **LIFO (Last In, First Out)** -- The newest stock ships first. Rarely used, but sometimes needed for specific products.
 
-![Policy Form](/screenshots/user_policy_form.png)
+![Policy Form](/screenshots/user_policy_form.jpg)
 
 #### Putaway Strategy
 

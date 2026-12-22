@@ -38,6 +38,8 @@ When the system needs to apply a policy (e.g., to allocate stock for a Client Or
 
 The system always uses the **first match** going from priority 1 down to priority 5. If no policy matches at any level, the transaction fails with a configuration error.
 
+<FlowMap name="policy" />
+
 <Flow name="policy" />
 
 ::: tip
@@ -219,4 +221,4 @@ To temporarily disable a policy without deleting it:
 
 The system will skip this policy during resolution and fall through to the next match.
 
-![Inventory Policy](/screenshots/16_inventory_policy.png)
+![Inventory Policy](/screenshots/user_policy_form.jpg)

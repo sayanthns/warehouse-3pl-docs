@@ -20,7 +20,7 @@ When a delivery truck arrives at your dock and you need to:
 
 Type **Receiving** in the search bar and click on **Receiving List**.
 
-![Receiving List](/screenshots/user_receiving_list.png)
+![Receiving List](/screenshots/user_receiving_list.jpg)
 
 ### Step 2: Click "Add Receiving"
 
@@ -57,7 +57,7 @@ For each item in the shipment, fill in:
 - **Lot No** -- The batch or lot number printed on the goods
 - **Expiry Date** -- The expiry date printed on the goods (if applicable)
 
-![Receiving Form](/screenshots/user_receiving_form.png)
+![Receiving Form](/screenshots/user_receiving_form.jpg)
 
 ### Step 6: Save and Submit
 

@@ -18,7 +18,7 @@ Think of it like a bus route. Instead of sending a separate car for each passeng
 
 Type **Wave** in the search bar and click on **Wave List**.
 
-![Wave List](/screenshots/user_wave_list.png)
+![Wave List](/screenshots/user_wave_list.jpg)
 
 ### Step 2: Click "Add Wave"
 
@@ -41,7 +41,7 @@ In the orders table, add the orders you want to include in this wave:
 
 You can add orders from different clients in the same wave.
 
-![Wave Form](/screenshots/user_wave_form.png)
+![Wave Form](/screenshots/user_wave_form.jpg)
 
 ### Step 5: Save
 

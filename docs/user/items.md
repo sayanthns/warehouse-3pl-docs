@@ -35,7 +35,7 @@ Click the **+ Add Item** button in the top-right corner.
   - **Pallet** -- By pallet
 - **Is Stock Item** -- Make sure this is checked. This tells the system to track inventory for this item.
 
-![Item Form](/screenshots/user_item_form.png)
+![Item Form](/screenshots/user_item_form.jpg)
 
 #### Step 4: Fill in 3PL-specific fields
 
@@ -89,7 +89,7 @@ The Client Item record says: "When FreshFoods says PROD-8842, they mean our ALM-
 
 Type **Client Item** in the search bar and click on **Client Item List**.
 
-![Client Items](/screenshots/user_client_item_list.png)
+![Client Items](/screenshots/user_client_item_list.jpg)
 
 #### Step 2: Click "Add Client Item"
 

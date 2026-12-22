@@ -20,7 +20,7 @@ Pick tasks are created automatically when a [Wave](/user/wave) is released. You 
 
 Type **Pick Task** in the search bar and click on **Pick Task List**.
 
-![Pick List](/screenshots/user_pick_list.png)
+![Pick List](/screenshots/user_pick_list.jpg)
 
 #### Step 2: Filter for pending tasks
 
@@ -42,7 +42,7 @@ Click on a task to see the details:
   - **Source Bin** -- Where to get it. Example: "AMB-A-01-02-A-003"
   - **Lot No** -- Which batch to pick (if lot-tracked)
 
-![Pick Form](/screenshots/user_pick_form.png)
+![Pick Form](/screenshots/user_pick_form.jpg)
 
 #### Step 4: Pick the items
 
@@ -111,7 +111,7 @@ Pack tasks are created automatically when a Pick Task is completed. You do not c
 
 Type **Pack Task** in the search bar and click on **Pack Task List**.
 
-![Pack List](/screenshots/user_pack_list.png)
+![Pack List](/screenshots/user_pack_list.jpg)
 
 #### Step 2: Filter for pending tasks
 
@@ -128,7 +128,7 @@ Click on a task to see:
   - **Quantity** -- How many. Example: "50 units"
   - **Lot No** -- Which batch (if applicable)
 
-![Pack Form](/screenshots/user_pack_form.png)
+![Pack Form](/screenshots/user_pack_form.jpg)
 
 #### Step 4: Verify and pack
 
