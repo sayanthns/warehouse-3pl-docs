@@ -38,6 +38,7 @@ Each line has:
 - **Activity Type** -- What you are charging for
 - **UOM** (Unit of Measure) -- How you measure it
 - **Rate** -- How much you charge per unit
+- **Minimum Charge** -- (Optional) The least this client pays for this activity in a month. See [Monthly minimum charge](#monthly-minimum-charge)
 
 Here are the common activity types:
 
@@ -87,6 +88,24 @@ When warehouse activities happen, the system automatically looks up the rate:
 4. System creates a billing transaction: 680 x $0.50 = $340.00
 
 You do not need to do anything -- it is all automatic. See [Billing & Charges](/user/billing) for more details.
+
+## Monthly Minimum Charge
+
+If a client's charges for an activity are below the **Minimum Charge** for the month, the system adds one extra charge for the difference. This happens on the 1st of the next month.
+
+Example: the Picking minimum is $500.
+
+| Picking charges in the month | Extra charge added |
+|---|---|
+| $320 | $180 |
+| $500 or more | None |
+| No picking at all | None |
+
+The extra charge is dated the last day of the month. Its **Source Doctype** is "Rate Card", so you can tell it apart from normal charges.
+
+::: warning
+Charges you add for a past month after the 1st do not change the extra charge. Correct it by hand before you invoice.
+:::
 
 ::: info What happens behind the scenes
 Every time a receiving, pick task, or pack task is completed, the system creates a Billing Transaction. It pulls the rate from the client's active rate card and multiplies it by the quantity. This happens in the background with no extra steps needed from you.

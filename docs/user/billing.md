@@ -45,6 +45,8 @@ Each billing transaction shows:
 - **Source Document** -- Which receiving, pick task, or pack task created this charge
 - **Date** -- When the activity happened
 
+On the 1st of each month, the system can also add a charge that brings last month up to the client's minimum. See [Monthly minimum charge](/user/rate-card#monthly-minimum-charge).
+
 ## How Rates Work
 
 The system calculates charges automatically using the client's active [Rate Card](/user/rate-card):

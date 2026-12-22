@@ -51,6 +51,16 @@ When a billable activity is completed, the system looks up the rate as follows:
 A missing rate leaves no record, so the work goes unbilled. The user who completes the work sees an orange **Charge not created** message with the client, activity and reason, but the work is not blocked. A row with rate 0 means the activity is free, so it shows no message. Before generating invoices, check that the client's Rate Card covers every activity, and compare completed Receivings, Pick Tasks and Pack Tasks with the Billing Transactions. Adding the rate later does not create the missed charges. Add those by hand.
 :::
 
+### Monthly Minimum Charge
+
+The `monthly` scheduler event runs `create_minimum_charge_top_ups` in `warehouse_3pl/utils/billing.py` for the previous month:
+
+1. Add up the client's Billing Transactions for the **Billing Period**, per **Activity Type** and **UOM**
+2. Find the client's Rate Card in force on the last day of that month
+3. If the total is below the row's **Minimum Charge**, create one Billing Transaction for the difference (Qty 1, dated the last day of the month, Source Doctype `Rate Card`)
+
+An activity with no charges in the month gets no top-up. Running the job again never adds a second top-up and never changes an existing one, so charges backdated after the job ran need a manual correction. If one client fails, the error goes to the Error Log and the other clients are still billed.
+
 ### Rate Card Versioning
 
 Rate Cards are versioned by **Effective From** date. To update rates for a client:
@@ -76,7 +86,7 @@ Each Billing Transaction record captures:
 | Qty | Number of units / shipments / lines |
 | UOM | Unit of measure (Each, Order Line, Shipment) |
 | Rate | Rate from Rate Card at time of billing |
-| Amount | Qty × Rate |
+| Amount | Qty × Rate (for a minimum charge top-up, the difference to the minimum) |
 | Currency | Client billing currency |
 | Invoice | Link to Invoice (populated when invoiced) |
 | Status | Pending / Invoiced / Cancelled |

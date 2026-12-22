@@ -225,6 +225,7 @@ A Rate Card defines the service rates charged to a specific client. Each billabl
 4. Add rows in the **Rate Items** table — one row per activity type:
    - **Activity Type**: select from dropdown
    - **Rate**: charge amount
+   - **Minimum Charge** (optional): least amount billed per month when the activity is used. See [Monthly Minimum Charge](/guide/billing#monthly-minimum-charge)
    - **UOM**: unit of measure (Per Unit, Per Order, Per Pallet, etc.)
 5. Save and submit the Rate Card
 6. Go back to the Customer record and link this Rate Card as **Default Rate Card**
