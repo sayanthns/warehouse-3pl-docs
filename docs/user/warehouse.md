@@ -113,11 +113,12 @@ Click the **+ Add Warehouse Location** button.
 - **Rack** -- The rack number within the aisle. Example: "01"
 - **Level** -- The shelf level (1 = floor, 2 = second shelf, etc.). Example: "01"
 - **Bin Code** -- The specific bin identifier. Example: "A-001"
-- **Barcode** -- This is generated automatically. It creates a scannable barcode for the location.
+- **Barcode** -- This is generated automatically. It holds the bin ID as the barcode value for the location.
 - **Status** -- The current state of this bin:
-  - **Active** -- Available for use
-  - **Blocked** -- Temporarily cannot be used (e.g., maintenance)
-  - **Reserved** -- Held for a specific client or purpose
+  - **Available** -- Can be used
+  - **Occupied** -- Already holding goods
+  - **Blocked** -- Cannot be used for now
+  - **Maintenance** -- Under repair or cleaning
 - **Capacity** -- How much this bin can hold. Set the number and unit (e.g., "10 pallets" or "50 boxes").
 
 #### Step 4: Save
@@ -130,10 +131,10 @@ When the system creates putaway tasks after receiving, it uses the location info
 
 ### Bulk Creating Locations
 
-If you need to create many locations at once (e.g., an entire aisle), ask your system administrator. There is an import tool that can create hundreds of locations from a spreadsheet.
+To create or update many locations at once (e.g., an entire aisle), upload an Excel file. Open the Warehouse Location list and choose **... → Import**. See [Import bin locations from Excel](/user/excel-import-export#import-bin-locations-from-excel) for the steps and a sample file.
 
 ::: tip
-Label each physical bin with the location barcode. Workers can scan the barcode to confirm they are at the right spot during putaway and picking.
+Label each physical bin with its bin ID so workers can check they are at the right spot during putaway and picking. See [Barcode & RFID](/user/barcode-rfid) for what can be scanned.
 :::
 
 ## What Happens Next?

@@ -31,7 +31,8 @@ npm run docs:preview # Preview built site
 docs/
 ├── index.md                    # Landing page
 ├── .vitepress/config.mjs       # VitePress config (nav, sidebar, theme)
-├── public/screenshots/         # 73 PNG screenshots from the app
+├── public/screenshots/         # 77 PNG screenshots from the app
+├── public/downloads/           # Sample import files, flowchart PDF
 ├── guide/                      # Developer / Architecture docs (8 pages)
 │   ├── overview.md             # System architecture, doctype list
 │   ├── end-to-end-flow.md      # Full workflow with Mermaid diagrams
@@ -41,7 +42,7 @@ docs/
 │   ├── billing.md              # Rate cards, billing transactions
 │   ├── policy-engine.md        # FIFO/FEFO allocation rules
 │   └── how-to.md               # Practical implementation guides
-└── user/                       # User operation guides (15 pages)
+└── user/                       # User operation guides (17 pages)
     ├── index.md                # Quick nav table + workflow overview
     ├── client-setup.md         # Creating 3PL client accounts
     ├── items.md                # Adding items and SKU mapping
@@ -56,7 +57,9 @@ docs/
     ├── wave.md                 # Batch wave planning
     ├── pick-pack.md            # Picking and packing
     ├── billing.md              # Billing transactions
-    └── reports.md              # Stock reports
+    ├── reports.md              # Stock reports
+    ├── excel-import-export.md  # Export at each stage, ASN and bin import
+    └── barcode-rfid.md         # Barcode and RFID scope
 ```
 
 ## Content Guidelines

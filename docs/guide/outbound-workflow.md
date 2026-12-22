@@ -178,7 +178,7 @@ The Release action is irreversible. Once released, the wave's order list is lock
 
 ### Operator Workflow
 
-1. Go to **Warehouse 3PL → Pick Task** (or use mobile scanner)
+1. Go to **Warehouse 3PL → Pick Task**
 2. Filter by Status = "Open" and sort by Location (for efficient travel)
 3. Open a Pick Task and review:
    - Bin address (Zone / Aisle / Rack / Level / Bin)
@@ -186,7 +186,7 @@ The Release action is irreversible. Once released, the wave's order list is lock
    - Batch / lot to pick from (if specified)
 4. Physically pick the items from the bin
 5. Confirm the picked quantity (may be less if bin is short)
-6. If using a scanner, scan the bin barcode to confirm location
+6. Check the bin label against the task
 7. Click **Mark Complete**
 
 ![Pick Task List](/screenshots/12_pick_task_list.png)

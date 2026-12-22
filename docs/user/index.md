@@ -28,6 +28,16 @@ Whether you work on the warehouse floor, in the office, or manage operations, th
 | Pick and pack an order | [Picking & Packing](/user/pick-pack) |
 | Check billing charges | [Billing & Charges](/user/billing) |
 | View stock levels | [Reports & Stock Checks](/user/reports) |
+| Export to Excel, or import ASNs and bins | [Excel Import & Export](/user/excel-import-export) |
+| Check barcode and RFID support | [Barcode & RFID](/user/barcode-rfid) |
+
+## Workflow Flowchart
+
+The full process on one page, from set-up to invoice.
+
+![WMS end-to-end workflow](/screenshots/wms_workflow_flowchart.png)
+
+<a href="/downloads/WMS-Workflow-Flowchart.pdf" download>Download the flowchart (PDF)</a>
 
 ## How the System Works — End to End
 

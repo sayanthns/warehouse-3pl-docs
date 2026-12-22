@@ -80,6 +80,14 @@ export default withMermaid(defineConfig({
             { text: 'Billing & Charges', link: '/user/billing' },
             { text: 'Reports & Stock Checks', link: '/user/reports' },
           ]
+        },
+        {
+          text: 'Tools',
+          collapsed: false,
+          items: [
+            { text: 'Excel Import & Export', link: '/user/excel-import-export' },
+            { text: 'Barcode & RFID', link: '/user/barcode-rfid' },
+          ]
         }
       ],
       '/guide/': [

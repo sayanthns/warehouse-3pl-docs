@@ -46,7 +46,7 @@ Click on a task to open it. You will see:
 1. Go to the **Source Location** (usually the receiving dock or staging area)
 2. Find the item and quantity listed on the task
 3. Move them to the **Target Location** (the storage bin)
-4. Confirm you are at the right bin (scan the bin barcode if available)
+4. Confirm you are at the right bin (compare the bin label with the **Target Location**)
 
 ### Step 5: Mark the task as Complete
 
@@ -56,7 +56,7 @@ Once the goods are in the correct bin:
 3. The status changes to "Completed"
 
 ::: tip
-If you have a barcode scanner, scan the target bin barcode to confirm you are at the right location. This prevents putting goods in the wrong bin.
+Compare the bin label with the Target Location before you put the goods down. This screen does not have barcode scanning; see [Barcode & RFID](/user/barcode-rfid).
 :::
 
 ## What Happens When You Complete a Task?

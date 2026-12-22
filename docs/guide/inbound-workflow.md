@@ -16,7 +16,7 @@ graph TD
     C -->|Automatic| D[📊 Stock Entry GRN<br/>Value: $0, Location: Staging]
     C -->|Automatic| E[📋 Putaway Tasks Created<br/>One per line / per bin]
     C -->|Automatic| F[💰 Billing Transaction<br/>Activity: Receiving]
-    E -->|Operator scans + moves| G[✅ Complete Putaway Task]
+    E -->|Operator moves goods| G[✅ Complete Putaway Task]
     G -->|Automatic| H[📊 Stock Entry Transfer<br/>Staging WH → Final Bin]
 
     style JOB fill:#1565C0,color:#fff,stroke:#0D47A1,stroke-width:2px
@@ -145,13 +145,13 @@ Once submitted, the Receiving cannot be edited. If you need to correct quantitie
 
 ### Operator Workflow
 
-1. Go to **Warehouse 3PL → Putaway Task** (or mobile scan)
+1. Go to **Warehouse 3PL → Putaway Task**
 2. Filter by status = "Open" to see pending tasks
 3. Open a task and review:
    - Item, Qty
    - Suggested **Destination Location** (bin address)
 4. Physically move the goods to the suggested bin
-5. Scan or confirm the bin barcode
+5. Check the bin label against the task
 6. Set the **Actual Destination** if different from suggested
 7. Click **Mark Complete**
 

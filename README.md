@@ -17,7 +17,7 @@ npm run docs:preview  # Preview production build
 
 | Section | Pages | Audience |
 |---------|-------|----------|
-| [User Guide](/docs/user/) | 15 pages | Warehouse operators |
+| [User Guide](/docs/user/) | 17 pages | Warehouse operators |
 | [Developer Guide](/docs/guide/) | 8 pages | Developers / admins |
 
 ### User Guide Topics
@@ -25,6 +25,7 @@ npm run docs:preview  # Preview production build
 - **Inbound:** ASN, receiving, putaway
 - **Outbound:** Client orders, wave planning, pick & pack
 - **Billing:** Transactions, reports, stock balance
+- **Tools:** Excel import and export, barcode and RFID scope
 
 ### Developer Guide Topics
 - System architecture and ERPNext integration

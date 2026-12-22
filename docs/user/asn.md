@@ -68,6 +68,10 @@ Repeat for each item in the shipment.
 You can save a draft ASN and come back to finish it later. Only click **Submit** when you are sure all details are correct.
 :::
 
+## Create ASNs from an Excel File
+
+If the client sends a long item list, upload it instead of typing it. Open the ASN list and choose **... → Import**. See [Import ASNs from Excel](/user/excel-import-export#import-asns-from-excel) for the steps and a sample file.
+
 ## What Happens After Submit?
 
 When you submit an ASN:

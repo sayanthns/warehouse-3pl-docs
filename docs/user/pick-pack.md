@@ -47,7 +47,7 @@ Click on a task to see the details:
 #### Step 4: Pick the items
 
 1. Go to the first **Source Bin** listed on the task
-2. Confirm you are at the right bin (scan barcode if available)
+2. Confirm you are at the right bin (compare the bin label with the task)
 3. Pick the listed **Quantity** of the listed **Item**
 4. If there are multiple items, repeat for each line
 5. Place all picked items on your cart or in a tote

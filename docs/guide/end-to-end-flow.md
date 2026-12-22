@@ -2,6 +2,12 @@
 
 This page explains how the entire Warehouse 3PL system works from start to finish — from initial setup, through daily operations, to billing and reporting. Use this as your complete reference for understanding the flow.
 
+## One-Page Flowchart
+
+![WMS end-to-end workflow](/screenshots/wms_workflow_flowchart.png)
+
+<a href="/downloads/WMS-Workflow-Flowchart.pdf" download>Download the flowchart (PDF)</a>
+
 ## The Big Picture
 
 ```mermaid

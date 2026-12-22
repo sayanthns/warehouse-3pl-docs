@@ -158,7 +158,7 @@ The **Item Shortage** report shows items where demand (from [Client Orders](/use
 :::
 
 ::: tip
-**Export to spreadsheet.** Most reports have a download button that lets you export the data as a CSV or Excel file. Use this to share reports with clients or management.
+**Export to spreadsheet.** Open the **...** menu at the top right of a report and click **Export** to get a CSV or Excel file. Lists can be exported too; see [Excel Import & Export](/user/excel-import-export).
 :::
 
 ::: warning
