@@ -189,9 +189,9 @@ Completing a Pack Task triggers:
    - Delivery Note is in Submitted state
    - Client Order is linked
 2. **Billing Transactions** are created:
-   - Pick: Qty × Pick Rate (from Rate Card)
-   - Pack: Order Lines × Pack Rate
+   - Pack: Qty × Pack Rate (from Rate Card)
    - Ship: 1 × Shipping Rate per shipment
+   - The Pick charge was already created when the Pick Task was completed
 3. Client Order status → **Shipped**
 
 ::: tip

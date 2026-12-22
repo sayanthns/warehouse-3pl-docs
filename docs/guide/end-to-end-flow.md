@@ -124,7 +124,7 @@ Each billable activity automatically creates a **Billing Transaction** — a sin
 |----------|-----------------|-----------|
 | **Receiving** | Receiving submitted | Rate Card → Receiving rate × qty |
 | **Picking** | Pick Task completed | Rate Card → Pick rate × qty |
-| **Packing** | Pack Task completed | Rate Card → Pack rate × per order |
+| **Packing** | Pack Task completed | Rate Card → Pack rate × qty |
 | **Shipping** | Pack Task completed | Rate Card → Ship rate × per shipment |
 
 ### How billing flows
@@ -140,10 +140,9 @@ Open the Job Record → **Financials** tab → Click **Fetch Linked Vouchers** t
 | Voucher Type | Voucher No | Amount |
 |-------------|-----------|--------|
 | Billing Transaction | BT-00001 | $150.00 (Receiving) |
-| Billing Transaction | BT-00002 | $50.00 (Pick) |
-| Billing Transaction | BT-00003 | $100.00 (Pack) |
-| Billing Transaction | BT-00004 | $50.00 (Ship) |
-| **Total Revenue** | | **$350.00** |
+| **Total Revenue** | | **$150.00** |
+
+Only Receiving charges are linked to the job. Find Pick, Pack and Ship charges in the Billing Transaction list, filtered by client.
 
 ---
 

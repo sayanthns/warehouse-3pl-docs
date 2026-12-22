@@ -85,7 +85,7 @@ Once goods are in Quarantine:
 |------------|--------|
 | Return to supplier | Create Stock Entry (Transfer out of Quarantine to Return zone) |
 | Scrap / dispose | Create Stock Entry (Scrap) — removes from ledger |
-| Salvage / rework | Transfer to Rework zone; process as special handling |
+| Salvage / rework | Transfer to Rework zone; bill it as a [special charge](/guide/billing#special-charges) |
 | Accept as-is | Transfer to normal storage with a damage note |
 
 4. Create a Billing Transaction for any handling charges (rework, return labeling, etc.)
@@ -103,7 +103,7 @@ Rush orders bypass the normal wave batching process and are picked and shipped i
 
 ### Steps
 
-1. **Create a Client Order** with **Priority = Rush**
+1. **Create a Client Order** with **Priority = Urgent**
 2. **Submit the Order** — inventory is allocated immediately
 3. **Skip Wave creation** — for rush orders, you can release directly:
    - Open the Client Order
@@ -117,13 +117,14 @@ Rush orders bypass the normal wave batching process and are picked and shipped i
 
 Rush orders typically carry a surcharge. Add a manual Billing Transaction after shipping:
 
-- Activity Type: Special Handling
-- Description: "Rush order handling surcharge"
+- Activity Type: Shipping (there is no rush type)
+- UOM: Per Order
 - Qty: 1
-- Rate: per your Rate Card (or negotiate with client)
+- Rate: the surcharge agreed with the client
+- Comment: "Rush order handling surcharge"
 
 ::: tip
-Create a dedicated "Rush Handling" activity type and rate in the Rate Card if rush orders are frequent. This allows the surcharge to be applied automatically via a webhook or manual trigger.
+The app does not add rush surcharges by itself, and a new activity type needs a change to the app. If you have many rush orders, filter Client Orders by **Priority** = Urgent at month end to check that none was missed.
 :::
 
 ---

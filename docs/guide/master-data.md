@@ -212,10 +212,10 @@ A Rate Card defines the service rates charged to a specific client. Each billabl
 |----------|-------------|-------------|
 | Receiving | Unloading and checking inbound goods | Per unit |
 | Pick | Picking units for an order | Per unit |
-| Pack | Packing picked goods | Per order line |
+| Pack | Packing picked goods | Per unit |
 | Ship | Generating Delivery Note + handoff | Per shipment |
 | Storage | Monthly storage fee, [added by hand](/user/billing#storage-charges) | Per pallet |
-| Returns | Processing inbound returns | Per unit |
+| VAS | Kitting, labeling, QC, repacking or shrink wrap, added by hand | Any unit |
 
 ### How to Create
 

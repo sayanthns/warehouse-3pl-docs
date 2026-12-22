@@ -8,10 +8,10 @@ The Warehouse 3PL billing system is activity-based: each billable warehouse oper
 
 <Flow name="charge" />
 
-Billing Transactions are created **automatically** — warehouse staff do not need to do anything special. Every time a Receiving is submitted, a Wave is released, a Pack Task is completed, etc., the billing fires in the background.
+Billing Transactions are created **automatically** — warehouse staff do not need to do anything special. The charge is logged when a Receiving is submitted, a Pick Task is completed or a Pack Task is completed. Releasing a Wave creates Pick Tasks but no charge.
 
 ::: info
-Billing Transactions are append-only. They are never edited after creation. If a correction is needed, a reversing transaction (negative qty) is created and a new transaction with the correct values is added.
+The app does not lock Billing Transactions, so users with write access can edit them. To keep a clear audit trail, correct a wrong charge by adding one with a negative **Qty**, then add the correct charge.
 :::
 
 ---
@@ -22,11 +22,10 @@ Billing Transactions are append-only. They are never edited after creation. If a
 |---------------|-------------|-------------|-------------|
 | **Receiving** | Receiving submitted | Per unit received | Unloading, counting, and checking inbound goods |
 | **Pick** | Pick Task completed | Per unit picked | Selecting items from bins for an order |
-| **Pack** | Pack Task completed | Per order line | Packing items into cartons/pallets |
+| **Pack** | Pack Task completed | Per unit packed | Packing items into cartons/pallets |
 | **Ship** | Pack Task completed | Per shipment | Generating Delivery Note, labeling, handoff to carrier |
 | **Storage** | Manual entry | Per pallet | Ongoing storage occupancy charge |
-| **Returns** | Return Receiving | Per unit returned | Processing inbound customer returns |
-| **Special Handling** | Manual entry | Per occurrence | Non-standard services (re-labeling, kitting, etc.) |
+| **VAS** (Kitting, Labeling, QC, Repacking, Shrink Wrap) | Manual entry | Any unit | Value-added services, one activity type each |
 
 ::: info
 Putaway is not billed separately. Completing a Putaway Task moves the stock but does not create a Billing Transaction.
@@ -83,27 +82,28 @@ Each Billing Transaction record captures:
 | Field | Description |
 |-------|-------------|
 | Client | The 3PL client being charged |
+| Warehouse Job | Job the charge belongs to. Filled automatically for Receiving charges only, when the Receiving has a job |
 | Activity Type | What was done |
-| Reference Doctype | Document that triggered this (Receiving, Pack Task, etc.) |
-| Reference Name | ID of the triggering document |
-| Transaction Date | Date the activity occurred |
-| Qty | Number of units / shipments / lines |
-| UOM | Unit of measure (Each, Order Line, Shipment) |
-| Rate | Rate from Rate Card at time of billing |
+| Source Doctype | What created the charge: Receiving, Pick Task, Pack Task, or Rate Card for a minimum charge top-up |
+| Source Name | ID of the source document |
+| Transaction Date | Date of the charge |
+| Billing Period | Month of the charge, such as 2026-12 |
+| Qty | Number of units or orders |
+| UOM | Per Unit, Per Order, Per Pallet, etc. |
+| Rate | Rate from the Rate Card at the time of billing |
 | Amount | Qty × Rate (for a minimum charge top-up, the difference to the minimum) |
-| Currency | Client billing currency |
-| Invoice | Link to Invoice (populated when invoiced) |
-| Status | Pending / Invoiced / Cancelled |
+| Invoiced | Tick by hand once the charge is on an invoice |
+| Sales Invoice | Read-only link. The app does not fill it yet |
 
 ![Billing Transaction List](/screenshots/user_billing_list.jpg)
 
 ### Filtering and Review
 
-Before generating invoices, review pending Billing Transactions:
+Before creating invoices, review the charges that are not invoiced yet:
 
 ```
 Warehouse 3PL → Billing Transaction
-Filter: Client = [Client Name], Status = Pending, Date range = [month]
+Filter: Client = [Client Name], Billing Period = [YYYY-MM], Invoiced = No
 ```
 
 Look for:
@@ -115,36 +115,44 @@ Look for:
 ## Invoice Generation
 
 ::: info
-Full automated invoice generation is on the roadmap. Currently, invoices are generated manually from the Billing Transaction summary.
+Full automated invoice generation is on the roadmap. Currently, a user creates each invoice from the Billing Transactions.
 :::
 
-### Current Process (Manual)
+### Monthly Invoice
 
-1. At month end, go to **Warehouse 3PL → Reports → Monthly Billing Summary**
-2. Filter by Client and Month
-3. Review the summary — total by activity type
-4. Create an ERPNext **Sales Invoice**:
-   - One line per activity type
-   - Qty = total units billed for the period
-   - Rate = from Rate Card
-5. Link the invoice back to the Billing Transactions (set Invoice field)
-6. Submit and send the invoice
+Create it after the 1st, so that [minimum charge top-ups](#monthly-minimum-charge) are included, and after adding any [storage charges](/user/billing#storage-charges):
+
+1. Open the **Billing Transaction** list and filter by **Client**, **Billing Period** and **Invoiced** = No
+2. Add up the **Amount** per activity type
+3. Create an ERPNext **Sales Invoice** for the client with one line per activity type
+4. Tick **Invoiced** on each Billing Transaction you included
+5. Submit and send the invoice
+
+### Invoice from a Job
+
+On a Warehouse Job Record, **Create → Sales Invoice** opens a new invoice with the Billing Transactions linked to that job.
+
+::: warning
+Check this invoice before you submit it:
+- Picking, Packing and Shipping charges are not linked to the job, so they are missing. Add them by hand
+- Charges that are already invoiced are included again. Remove them
+:::
 
 ### Planned: Automated Invoice Generation
 
 The planned automation will:
 
-1. Run on the 1st of each month (or on demand)
-2. Group all Pending Billing Transactions by client
+1. Run each month (or on demand)
+2. Group all Billing Transactions that are not invoiced by client
 3. Create a Sales Invoice per client with line items by activity
-4. Mark all included Billing Transactions as Invoiced
+4. Tick **Invoiced** and fill **Sales Invoice** on the included Billing Transactions
 5. Send the invoice by email to the client's billing contact
 
 ---
 
 ## Example: TechGear Inc Billing
 
-The test dataset ships with activity data for TechGear Inc. Here is a sample month's billing:
+Here is a sample month's billing, using the [example Rate Card](/guide/master-data#example-rate-card-—-techgear-inc):
 
 ### Inbound Activity
 
@@ -157,41 +165,36 @@ The test dataset ships with activity data for TechGear Inc. Here is a sample mon
 | Date | Activity | Qty | Rate | Amount |
 |------|----------|-----|------|--------|
 | Jan 8 | Pick | 25 units | $0.35 | $8.75 |
-| Jan 8 | Pack | 3 lines | $1.50 | $4.50 |
+| Jan 8 | Pack | 25 units | $1.50 | $37.50 |
 | Jan 8 | Ship | 1 shipment | $5.00 | $5.00 |
 | Jan 12 | Pick | 15 units | $0.35 | $5.25 |
-| Jan 12 | Pack | 2 lines | $1.50 | $3.00 |
+| Jan 12 | Pack | 15 units | $1.50 | $22.50 |
 | Jan 12 | Ship | 1 shipment | $5.00 | $5.00 |
 
 ### Storage
 
-| Period | Pallets | Days | Rate | Amount |
-|--------|---------|------|------|--------|
-| Jan 1–31 | 14 pallets | 31 days | $0.50/pallet/day | $217.00 |
+| Date | Pallets | Rate | Amount |
+|------|---------|------|--------|
+| Jan 31 (added by hand) | 14 pallets | $15.00 | $210.00 |
 
 ### January Total
 
 | Category | Amount |
 |----------|--------|
 | Inbound (Receiving) | $340.00 |
-| Outbound (Pick + Pack + Ship) | $31.50 |
-| Storage | $217.00 |
-| **Total Due** | **$588.50** |
+| Outbound (Pick + Pack + Ship) | $84.00 |
+| Storage | $210.00 |
+| **Total Due** | **$634.00** |
 
 ---
 
-## Special Handling Charges
+## Special Charges
 
-For non-standard services not covered by standard activity types, create a **Manual Billing Transaction**:
+For services the app does not charge automatically, add a Billing Transaction by hand:
 
 1. Go to **Warehouse 3PL → Billing Transaction → New**
-2. Set Client, Activity Type = "Special Handling"
-3. Enter Qty, Rate, and a Description
-4. Submit
+2. Set **Client** and **Activity Type**. Use the VAS type that fits: Kitting, Labeling, QC, Repacking or Shrink Wrap
+3. Enter **Qty**, **UOM** and **Rate**
+4. Save, then add a comment that says what the charge is for
 
-Use this for:
-- Re-labeling or re-packaging
-- Kitting / assembly services
-- Hazmat surcharges
-- After-hours or rush handling fees
-- Returns processing (complex)
+There is no activity type for rush handling, hazmat surcharges or returns. Use the closest type and explain it in the comment, or add the line directly on the Sales Invoice.
