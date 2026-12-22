@@ -69,7 +69,7 @@ export const flows = {
       name: 'From activity to invoice', tone: 'billing',
       steps: [
         { icon: 'goods', title: 'A warehouse activity is completed', text: 'Receiving, picking, packing or shipping', auto: ['Billing transaction created with client, activity and quantity'] },
-        { icon: 'rate', title: "The client's rate card is checked", text: 'Looks for a price for this activity', auto: ['Price found: amount = quantity × rate', 'No price: rate is 0.00, so review it'] },
+        { icon: 'rate', title: "The client's rate card is checked", text: 'Looks for a price for this activity', auto: ['Price found: amount = quantity × rate', 'No price: no charge is created, so keep rate cards complete'] },
         { icon: 'invoice', title: 'The charges are invoiced', text: 'Billing transactions are collected for the client', auto: ['Sales invoice'] },
       ],
     }],

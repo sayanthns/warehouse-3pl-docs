@@ -40,15 +40,15 @@ A Rate Card defines the per-activity rates for a specific client. See [Master Da
 
 ### Rate Lookup Logic
 
-When a Billing Transaction is created, the system looks up the rate as follows:
+When a billable activity is completed, the system looks up the rate as follows:
 
 1. Find the **active Rate Card** for the client (Effective From ≤ today, not expired)
-2. Find the row in the Rate Card matching the **Activity Type**
-3. Apply the **Rate** and **UOM** from that row
-4. If no matching row, rate = 0.00 and a warning is flagged
+2. Find the row in the Rate Card matching both the **Activity Type** and the **UOM**: Per Unit for Receiving, Picking and Packing, Per Order for Shipping
+3. Create the Billing Transaction with the **Rate** from that row
+4. If there is no matching row, or its rate and minimum charge are both 0, no Billing Transaction is created
 
 ::: warning
-If a client has no active Rate Card, or if an activity type is missing from the Rate Card, the Billing Transaction is created with Amount = 0 and marked as "Rate Missing". Review and correct these before generating invoices.
+A missing rate leaves no record and shows no warning, so the work goes unbilled. Before generating invoices, check that the client's Rate Card covers every activity, and compare completed Receivings, Pick Tasks and Pack Tasks with the Billing Transactions. Adding the rate later does not create the missed charges. Add those by hand.
 :::
 
 ### Rate Card Versioning
@@ -93,9 +93,8 @@ Filter: Client = [Client Name], Status = Pending, Date range = [month]
 ```
 
 Look for:
-- Transactions with Amount = 0 (rate missing)
 - Unusually high quantities (data entry errors)
-- Missing transactions (activity occurred but no billing created)
+- Missing transactions (activity completed but no charge logged, usually because the rate is missing)
 
 ---
 

@@ -225,22 +225,22 @@ A Rate Card defines the service rates charged to a specific client. Each billabl
 4. Add rows in the **Rate Items** table — one row per activity type:
    - **Activity Type**: select from dropdown
    - **Rate**: charge amount
-   - **UOM**: unit of measure (Each, Kg, Pallet, etc.)
+   - **UOM**: unit of measure (Per Unit, Per Order, Per Pallet, etc.)
 5. Save and submit the Rate Card
 6. Go back to the Customer record and link this Rate Card as **Default Rate Card**
 
 ![Rate Cards](/screenshots/user_ratecard_list.jpg)
 
 ::: info
-If a client has no Rate Card, or if an activity type is not found in the Rate Card, the Billing Transaction will be created with a zero rate and flagged for manual review.
+If the client has no active Rate Card, or the Rate Card has no row for the activity in the right unit, **no Billing Transaction is created** and no warning is shown. Use **Per Unit** for Receiving, Picking and Packing, and **Per Order** for Shipping.
 :::
 
 ### Example Rate Card — TechGear Inc
 
 | Activity | Rate | UOM |
 |----------|------|-----|
-| Receiving | $0.50 | Each |
-| Pick | $0.35 | Each |
-| Pack | $1.50 | Order Line |
-| Ship | $5.00 | Shipment |
+| Receiving | $0.50 | Per Unit |
+| Pick | $0.35 | Per Unit |
+| Pack | $1.50 | Per Unit |
+| Ship | $5.00 | Per Order |
 | Storage | $15.00 | Pallet/Month |

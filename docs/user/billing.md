@@ -86,14 +86,15 @@ Storage billing runs as a scheduled process, usually at the end of each month. I
 
 ## Common Questions
 
-### Why is the amount zero?
+### Why is a charge missing?
 
-If a billing transaction shows $0.00, it usually means:
+If work was done but no billing transaction was created, it usually means:
 - The client has no active [Rate Card](/user/rate-card)
 - The rate card does not have a line for this activity type
+- The line uses the wrong unit. Use **Per Unit** for Receiving, Picking and Packing, and **Per Order** for Shipping
 - The rate is set to $0.00
 
-Check the client's rate card to fix this.
+Fix the client's rate card first. Charges for new work will then be created. For work already done, add the missing charge by hand.
 
 ### How do I correct a wrong charge?
 
@@ -104,7 +105,7 @@ Billing transactions are linked to their source documents. If the source documen
 Yes, if you need to add a special charge (like a handling fee or surcharge), you can create a billing transaction manually. But for standard activities, always let the system create them automatically.
 
 ::: warning
-If a client's rate card is missing or inactive, the system will still create billing transactions, but the amount will be $0. Check the [Rate Card](/user/rate-card) page to make sure each active client has an active rate card.
+If a client's rate card is missing or inactive, the system does not create billing transactions and does not warn you, so the work goes unbilled. Check the [Rate Card](/user/rate-card) page to make sure each active client has an active rate card that covers every activity.
 :::
 
 ## Viewing Billing on a Job Record

@@ -74,7 +74,7 @@ You can create a new rate card for a client without deleting the old one. Just s
 :::
 
 ::: warning
-If a client has no active rate card, the system cannot calculate charges. Billing transactions will be created with a zero amount. Always make sure each active client has an active rate card.
+If a client has no active rate card, the system creates no charges and does not warn you. The same happens if an activity is missing from the rate card or uses the wrong unit. Use **Per Unit** for Receiving, Picking and Packing, and **Per Order** for Shipping.
 :::
 
 ## How Rates Are Used
