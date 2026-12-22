@@ -38,22 +38,7 @@ When the system needs to apply a policy (e.g., to allocate stock for a Client Or
 
 The system always uses the **first match** going from priority 1 down to priority 5. If no policy matches at any level, the transaction fails with a configuration error.
 
-```mermaid
-graph TD
-    START[🔍 Need Policy] --> Q1{Client + Item Group<br/>+ Temperature Zone?}
-    Q1 -->|Match found| R1[🎯 Use most specific policy]
-    Q1 -->|No match| Q2{Client + Item Group?}
-    Q2 -->|Match found| R1
-    Q2 -->|No match| Q3{Client + Temperature Zone?}
-    Q3 -->|Match found| R1
-    Q3 -->|No match| Q4{Client only?}
-    Q4 -->|Match found| R1
-    Q4 -->|No match| Q5[⚙️ Use System Default]
-
-    style START fill:#2196F3,color:#fff
-    style R1 fill:#4CAF50,color:#fff
-    style Q5 fill:#FF9800,color:#fff
-```
+<Flow name="policy" />
 
 ::: tip
 Start with a **System Default** policy (no Client, no Item Group, no Zone) that sets safe defaults. Then add client-specific overrides only where behavior needs to differ.

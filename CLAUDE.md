@@ -31,7 +31,7 @@ npm run docs:preview # Preview built site
 docs/
 ├── index.md                    # Landing page
 ├── .vitepress/config.mjs       # VitePress config (nav, sidebar, theme)
-├── public/screenshots/         # 77 PNG screenshots from the app
+├── public/screenshots/         # 76 PNG screenshots from the app
 ├── public/downloads/           # Sample import files, flowchart PDF
 ├── guide/                      # Developer / Architecture docs (8 pages)
 │   ├── overview.md             # System architecture, doctype list
@@ -67,7 +67,8 @@ docs/
 - **User guides** are written for warehouse operators — simple language, step-by-step, with screenshots
 - **Developer guides** explain architecture, use Mermaid diagrams, and reference code paths
 - Screenshots are in `docs/public/screenshots/` and referenced as `/screenshots/filename.png` in markdown
-- Mermaid diagrams render automatically — just use ```mermaid code blocks
+- Process flows use `<Flow name="..." />` and status paths `<StatusTrack name="..." />`; wording lives in `docs/.vitepress/theme/flows.js`
+- Use ```mermaid only for technical maps, without `style` lines or emoji (colours come from `theme/flows.css`)
 - The sidebar structure is defined in `config.mjs` under `sidebar`
 
 ## How to Add a New Page

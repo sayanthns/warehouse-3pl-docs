@@ -8,27 +8,7 @@ All inbound documents (ASN, Receiving, Putaway) can be linked to a [Warehouse Jo
 
 ## Flow Diagram
 
-```mermaid
-graph TD
-    JOB["📁 Warehouse Job Record<br/>Create first for tracking"] -->|Create ASN from Job| A
-    A[📋 Create ASN<br/>Client notifies warehouse] -->|Truck arrives| B[📦 Create Receiving<br/>Dock staff counts actual units]
-    B -->|Submit| C{On Submit}
-    C -->|Automatic| D[📊 Stock Entry GRN<br/>Value: $0, Location: Staging]
-    C -->|Automatic| E[📋 Putaway Tasks Created<br/>One per line / per bin]
-    C -->|Automatic| F[💰 Billing Transaction<br/>Activity: Receiving]
-    E -->|Operator moves goods| G[✅ Complete Putaway Task]
-    G -->|Automatic| H[📊 Stock Entry Transfer<br/>Staging WH → Final Bin]
-
-    style JOB fill:#1565C0,color:#fff,stroke:#0D47A1,stroke-width:2px
-    style A fill:#4CAF50,color:#fff,stroke:#388E3C
-    style B fill:#2196F3,color:#fff,stroke:#1976D2
-    style C fill:#FF9800,color:#fff,stroke:#F57C00
-    style D fill:#E3F2FD,stroke:#90CAF9
-    style E fill:#E3F2FD,stroke:#90CAF9
-    style F fill:#FFF3E0,stroke:#FFB74D
-    style G fill:#4CAF50,color:#fff,stroke:#388E3C
-    style H fill:#E3F2FD,stroke:#90CAF9
-```
+<Flow name="inboundJob" />
 
 ---
 

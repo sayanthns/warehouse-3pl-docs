@@ -88,21 +88,13 @@ Warehouse Locations are the physical bin addresses — the finest-grained unit o
 
 ```mermaid
 graph TD
-    Z["🏭 Zone A<br/>(Warehouse)"]
-    Z --> AI["🚶 Aisle A"]
-    AI --> R["🗄️ Rack 01"]
-    R --> L["📏 Level 1"]
-    L --> B1["📦 Bin A01-01-1-01"]
-    L --> B2["📦 Bin A01-01-1-02"]
-    L --> B3["📦 Bin A01-01-1-03"]
-
-    style Z fill:#1565C0,color:#fff
-    style AI fill:#2196F3,color:#fff
-    style R fill:#42A5F5,color:#fff
-    style L fill:#90CAF9,color:#333
-    style B1 fill:#E3F2FD,stroke:#90CAF9
-    style B2 fill:#E3F2FD,stroke:#90CAF9
-    style B3 fill:#E3F2FD,stroke:#90CAF9
+    Z["Zone A<br/>(Warehouse)"]
+    Z --> AI["Aisle A"]
+    AI --> R["Rack 01"]
+    R --> L["Level 1"]
+    L --> B1["Bin A01-01-1-01"]
+    L --> B2["Bin A01-01-1-02"]
+    L --> B3["Bin A01-01-1-03"]
 ```
 
 ### How to Create

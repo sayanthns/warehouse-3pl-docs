@@ -4,29 +4,7 @@ The Warehouse 3PL billing system is activity-based: every warehouse operation au
 
 ## How Billing Works
 
-```mermaid
-graph TD
-    A[🏭 Warehouse Activity Occurs] -->|Auto-triggered| B[🧾 Billing Transaction Created]
-    B --> C[Activity Type<br/>Receiving / Pick / Pack / Ship]
-    B --> D[Client + Reference Document<br/>Receiving ID, Pack Task ID, etc.]
-    B --> E[Quantity]
-    C --> F{Rate Lookup<br/>Client's Rate Card}
-    D --> F
-    E --> F
-    F -->|Rate found| G[✅ Rate = Card Rate]
-    F -->|Not found| H[⚠️ Rate = 0.00 — Flagged]
-    G --> I[💲 Amount = Qty × Rate]
-    H --> I
-    I --> J[✅ Billing Transaction Saved & Submitted]
-
-    style A fill:#2196F3,color:#fff
-    style B fill:#FF9800,color:#fff
-    style F fill:#FF9800,color:#fff
-    style G fill:#4CAF50,color:#fff
-    style H fill:#F44336,color:#fff
-    style I fill:#4CAF50,color:#fff
-    style J fill:#9C27B0,color:#fff
-```
+<Flow name="charge" />
 
 Billing Transactions are created **automatically** — warehouse staff do not need to do anything special. Every time a Receiving is submitted, a Wave is released, a Pack Task is completed, etc., the billing fires in the background.
 

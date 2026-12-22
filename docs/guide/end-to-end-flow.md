@@ -2,88 +2,11 @@
 
 This page explains how the entire Warehouse 3PL system works from start to finish — from initial setup, through daily operations, to billing and reporting. Use this as your complete reference for understanding the flow.
 
-## One-Page Flowchart
-
-![WMS end-to-end workflow](/screenshots/wms_workflow_flowchart.png)
-
-<a href="/downloads/WMS-Workflow-Flowchart.pdf" download>Download the flowchart (PDF)</a>
-
 ## The Big Picture
 
-```mermaid
-graph TD
-    subgraph SETUP ["⚙️ One-Time Setup"]
-        S1["👤 Client Account<br/>(Customer with is_3pl_client)"]
-        S2["📦 Items + Client Items<br/>(SKU mapping)"]
-        S3["🏭 Warehouses + Locations<br/>(Zones, Aisles, Bins)"]
-        S4["📋 Inventory Policy<br/>(FIFO / FEFO / putaway rules)"]
-        S5["💲 Rate Card<br/>(Per-activity pricing)"]
-        S1 --> S2 --> S3 --> S4 --> S5
-    end
+<Flow name="endToEnd" />
 
-    subgraph JOB_MGMT ["📁 Job Management"]
-        JOB["Warehouse Job Record<br/>Central tracking hub"]
-    end
-
-    subgraph INBOUND ["📥 Inbound"]
-        A1["📋 ASN<br/>Advance notice of arrival"]
-        A2["📦 Receiving<br/>Dock count + verification"]
-        A3["📊 Stock Entry (Receipt)<br/>$0 value into Staging"]
-        A4["📋 Putaway Task<br/>Move from Staging to Bin"]
-        A5["📊 Stock Entry (Transfer)<br/>Staging → Storage Bin"]
-        A1 --> A2
-        A2 -->|auto| A3
-        A2 -->|auto| A4
-        A4 --> A5
-    end
-
-    subgraph OUTBOUND ["📤 Outbound"]
-        B1["🛒 Client Order<br/>Fulfillment request"]
-        B2["📦 Wave<br/>Batch orders together"]
-        B3["🗂️ Pick Task<br/>Collect items from bins"]
-        B4["📦 Pack Task<br/>Pack into cartons"]
-        B5["🚚 Delivery Note<br/>Goods leave warehouse"]
-        B1 -->|allocate stock| B2
-        B2 -->|release| B3
-        B3 -->|complete| B4
-        B4 -->|complete| B5
-    end
-
-    subgraph BILLING ["💰 Billing"]
-        C1["🧾 Billing Transactions<br/>Auto-logged per activity"]
-        C2["📄 Sales Invoice<br/>Monthly invoice to client"]
-        C1 --> C2
-    end
-
-    S5 --> JOB
-    JOB --> A1
-    JOB --> B1
-    A2 -->|auto| C1
-    A4 -->|auto| C1
-    B3 -->|auto| C1
-    B4 -->|auto| C1
-    A5 --> B1
-    B5 --> C2
-
-    style JOB fill:#1565C0,color:#fff,stroke:#0D47A1,stroke-width:3px
-    style S1 fill:#78909C,color:#fff
-    style S2 fill:#78909C,color:#fff
-    style S3 fill:#78909C,color:#fff
-    style S4 fill:#78909C,color:#fff
-    style S5 fill:#78909C,color:#fff
-    style A1 fill:#4CAF50,color:#fff
-    style A2 fill:#2196F3,color:#fff
-    style A3 fill:#E3F2FD,stroke:#90CAF9
-    style A4 fill:#E3F2FD,stroke:#90CAF9
-    style A5 fill:#E3F2FD,stroke:#90CAF9
-    style B1 fill:#4CAF50,color:#fff
-    style B2 fill:#2196F3,color:#fff
-    style B3 fill:#FF9800,color:#fff
-    style B4 fill:#9C27B0,color:#fff
-    style B5 fill:#4CAF50,color:#fff
-    style C1 fill:#FFF3E0,stroke:#FFB74D
-    style C2 fill:#9C27B0,color:#fff
-```
+<a href="/downloads/WMS-Workflow-Flowchart.pdf" download>Download this flow as a one-page PDF</a>
 
 ---
 
@@ -115,15 +38,13 @@ For every significant engagement, create a **Warehouse Job Record** — the cent
 
 ```mermaid
 graph LR
-    JOB["📁 Job Record<br/>WH/26/04/0001"]
-    JOB --- ASN["📋 ASN"]
-    JOB --- RCV["📦 Receiving"]
-    JOB --- CO["🛒 Client Order"]
-    JOB --- BT["💰 Billing × 4"]
-    JOB --- DN["🚚 Delivery Note"]
-    JOB --- SE["📊 Stock Entries"]
-
-    style JOB fill:#1565C0,color:#fff,stroke:#0D47A1,stroke-width:2px
+    JOB["Job Record<br/>WH/26/04/0001"]
+    JOB --- ASN["ASN"]
+    JOB --- RCV["Receiving"]
+    JOB --- CO["Client Order"]
+    JOB --- BT["Billing × 4"]
+    JOB --- DN["Delivery Note"]
+    JOB --- SE["Stock Entries"]
 ```
 
 ### What happens:
@@ -146,36 +67,7 @@ graph LR
 
 When a client's supplier ships goods to your warehouse:
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant Office as Office Staff
-    participant Dock as Dock Staff
-    participant System as System (Auto)
-    participant Operator as Warehouse Operator
-
-    Client->>Office: "500 Widget-A arriving tomorrow"
-    Office->>Office: Create ASN (link to Job Record)
-    Office->>Office: Submit ASN → Status: Confirmed
-
-    Note over Dock: Truck arrives at dock
-
-    Office->>Dock: Create Receiving from ASN
-    Dock->>Dock: Count goods, verify quantities
-    Dock->>System: Submit Receiving
-
-    System->>System: Create Stock Entry (Material Receipt, $0)
-    System->>System: Create Putaway Tasks (one per item line)
-    System->>System: Log Billing Transaction (Receiving fee)
-    System->>System: Update ASN status → Received
-
-    Operator->>Operator: Open Putaway Task
-    Operator->>Operator: Move goods from Staging → Bin A-03-02
-    Operator->>System: Mark Putaway Complete
-
-    System->>System: Create Stock Entry (Material Transfer)
-    System->>System: Log Billing Transaction (Putaway fee)
-```
+<Flow name="inbound" />
 
 ### Step-by-step
 
@@ -201,41 +93,7 @@ Submitting a Receiving is the trigger for everything — stock entry, putaway ta
 
 When a client wants goods shipped to their customer:
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant Office as Office Staff
-    participant System as System (Auto)
-    participant Picker as Picker
-    participant Packer as Packer
-
-    Client->>Office: "Ship 50 Widget-A to Address XYZ"
-    Office->>Office: Create Client Order (link to Job Record)
-    Office->>System: Submit Client Order
-
-    System->>System: Allocate stock (FIFO/FEFO per policy)
-    System->>Office: Status → Allocated
-
-    Office->>Office: Create Wave (group 1+ orders)
-    Office->>System: Release Wave
-
-    System->>System: Create Pick Tasks (per bin, per order)
-
-    Picker->>Picker: Open Pick Task, go to Bin A-03-02
-    Picker->>Picker: Pick 50 units of Widget-A
-    Picker->>System: Mark Pick Complete
-
-    System->>System: Create Pack Task
-    System->>System: Log Billing (pick fee)
-
-    Packer->>Packer: Open Pack Task, verify items
-    Packer->>Packer: Pack into cartons, weigh, label
-    Packer->>System: Mark Pack Complete
-
-    System->>System: Create Delivery Note (goods leave stock)
-    System->>System: Log Billing (pack fee + ship fee)
-    System->>Office: Order Status → Shipped
-```
+<Flow name="outbound" />
 
 ### Step-by-step
 
@@ -267,19 +125,7 @@ Every warehouse activity automatically creates a **Billing Transaction** — a s
 
 ### How billing flows
 
-```mermaid
-graph LR
-    A["🏭 Activity happens<br/>(Receiving, Pick, Pack...)"] -->|auto| B["🧾 Billing Transaction<br/>client, activity, qty, rate, amount"]
-    B -->|Rate Card lookup| C["💲 Rate × Qty = Amount"]
-    D["📋 Rate Card<br/>Per-client pricing"] -.->|provides rates| C
-    C -->|accumulate monthly| E["📄 Sales Invoice<br/>Send to client"]
-
-    style A fill:#2196F3,color:#fff
-    style B fill:#FF9800,color:#fff
-    style C fill:#4CAF50,color:#fff
-    style D fill:#E3F2FD,stroke:#90CAF9
-    style E fill:#9C27B0,color:#fff
-```
+<Flow name="charge" />
 
 ### Checking billing on a Job
 
@@ -326,30 +172,7 @@ Available from **Warehouse 3PL → Reports**:
 
 Here's a realistic example showing the full flow for a client called **TechGear Inc**:
 
-```mermaid
-timeline
-    title TechGear Inc — Job WH/26/04/0001
-    section Day 1 - Setup
-        Create Job Record : Client = TechGear Inc
-        Create ASN : 500× Widget-A, 180× Gadget-B
-    section Day 2 - Receiving
-        Truck arrives : Receiving created from ASN
-        Submit Receiving : 680 units into Staging at $0
-                         : 2 Putaway Tasks auto-created
-                         : Receiving fee = $150.00
-        Putaway complete : Widget-A → Bin A-03-02
-                          : Gadget-B → Bin B-01-04
-                          : Putaway fee = $85.00
-    section Day 3 - Shipping
-        Client Order : Ship 50× Widget-A to Customer XYZ
-        Wave released : Pick Task → Bin A-03-02, qty 50
-        Pick complete : Pack Task created, pick fee = $50.00
-        Pack complete : Delivery Note created
-                      : Pack + Ship fee = $150.00
-    section End Result
-        Job Overview : Stock In 680, Out 50, Balance 630
-                     : Revenue $435, Profit $435 (100%)
-```
+<Flow name="example" />
 
 ### Summary of documents created
 
@@ -399,7 +222,6 @@ erDiagram
     PACK_TASK ||--o{ DELIVERY_NOTE : "creates"
 
     RECEIVING ||--o{ BILLING_TRANSACTION : "auto-logs"
-    PUTAWAY_TASK ||--o{ BILLING_TRANSACTION : "auto-logs"
     PICK_TASK ||--o{ BILLING_TRANSACTION : "auto-logs"
     PACK_TASK ||--o{ BILLING_TRANSACTION : "auto-logs"
 

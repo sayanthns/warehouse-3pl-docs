@@ -8,38 +8,7 @@ All outbound documents (Client Order, Wave, Pick Task, Pack Task, Delivery Note)
 
 ## Flow Diagram
 
-```mermaid
-graph TD
-    JOB["📁 Warehouse Job Record"] -->|Create Order from Job| A
-    A[📋 Create Client Order<br/>Order details + line items] -->|Submit| B{Stock Allocation}
-    B -->|Fully allocated| C[✅ Status: Allocated]
-    B -->|Partial stock| D[⚠️ Status: Confirmed]
-    C --> E[📦 Create Wave<br/>Group orders for one pick run]
-    D --> E
-    E -->|Release Wave| F[📋 Pick Tasks Created<br/>One per bin / order]
-    F -->|Operator picks items| G[✅ Complete Pick Task]
-    G -->|Automatic| H[📦 Pack Task Created<br/>Packer stages and packs]
-    G -->|Automatic| I[💰 Picking Fee Logged]
-    H -->|Operator packs| J[✅ Complete Pack Task]
-    J -->|Automatic| K[🚚 Delivery Note Created<br/>Stock moved: Bin → Dispatch]
-    J -->|Automatic| L[💰 Pack + Ship Fee Logged]
-    K --> M[🎉 Order Shipped / Closed]
-
-    style JOB fill:#1565C0,color:#fff,stroke:#0D47A1,stroke-width:2px
-    style A fill:#4CAF50,color:#fff
-    style B fill:#FF9800,color:#fff
-    style C fill:#4CAF50,color:#fff
-    style D fill:#FFC107,color:#333
-    style E fill:#2196F3,color:#fff
-    style F fill:#E3F2FD,stroke:#90CAF9
-    style G fill:#4CAF50,color:#fff
-    style H fill:#E3F2FD,stroke:#90CAF9
-    style I fill:#FFF3E0,stroke:#FFB74D
-    style J fill:#4CAF50,color:#fff
-    style K fill:#E8F5E9,stroke:#81C784
-    style L fill:#FFF3E0,stroke:#FFB74D
-    style M fill:#607D8B,color:#fff
-```
+<Flow name="outboundJob" />
 
 ---
 
@@ -103,26 +72,7 @@ If there is insufficient stock to fulfill the order, submission will fail with a
 | Closed | Billing done, order complete | Manual / Auto |
 | Cancelled | Order cancelled, allocation released | Cancel |
 
-```mermaid
-graph LR
-    A[Draft] -->|Save + Submit| B[Confirmed]
-    B -->|Stock allocated| C[Allocated]
-    C -->|Wave Release| D[Picking]
-    D -->|Pick Complete| E[Packing]
-    E -->|Pack Complete| F[Shipped]
-    F -->|Billing done| G[Closed]
-    B -->|Cancel| H[Cancelled]
-    C -->|Cancel| H
-
-    style A fill:#9E9E9E,color:#fff
-    style B fill:#2196F3,color:#fff
-    style C fill:#03A9F4,color:#fff
-    style D fill:#FF9800,color:#fff
-    style E fill:#9C27B0,color:#fff
-    style F fill:#4CAF50,color:#fff
-    style G fill:#607D8B,color:#fff
-    style H fill:#F44336,color:#fff
-```
+<StatusTrack name="order" />
 
 ---
 

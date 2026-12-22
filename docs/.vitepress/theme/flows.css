@@ -1,0 +1,93 @@
+/* Hallmark · component scope: docs flow diagrams · system: VitePress default theme tokens */
+:root {
+  --flow-setup: #55657a;
+  --flow-inbound: #1d64a8;
+  --flow-outbound: #1f7347;
+  --flow-billing: #8f5200;
+  --flow-line: var(--vp-c-divider);
+}
+:root.dark {
+  --flow-setup: #a9b6c6;
+  --flow-inbound: #7db7ee;
+  --flow-outbound: #78c79b;
+  --flow-billing: #e5ae62;
+}
+
+.flow, .track { margin: 24px 0 32px; container-type: inline-size; }
+.flow-heads, .flow-step { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
+.flow-heads { padding-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--vp-c-text-2); }
+.flow-heads span:first-child { grid-column: 1 / 3; }
+.flow-heads span:last-child { padding-left: 16px; }
+
+.flow-stage[data-tone='setup'] { --tone: var(--flow-setup); }
+.flow-stage[data-tone='inbound'] { --tone: var(--flow-inbound); }
+.flow-stage[data-tone='outbound'] { --tone: var(--flow-outbound); }
+.flow-stage[data-tone='billing'] { --tone: var(--flow-billing); }
+
+.vp-doc .flow-stage-name {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
+  margin: 0; padding: 12px 0; border-top: 2px solid var(--tone); line-height: 1.4;
+}
+.flow-stage-name strong { font-size: 18px; color: var(--tone); }
+.flow-stage-name span { font-size: 14px; color: var(--vp-c-text-2); }
+
+.vp-doc .flow-steps { list-style: none; margin: 0; padding: 0 0 12px; }
+.vp-doc .flow-step { position: relative; margin: 0; padding-bottom: 20px; align-items: start; }
+.flow-step:not(:last-child)::before {
+  content: ''; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px;
+  background: color-mix(in srgb, var(--tone) 35%, transparent);
+}
+.flow-icon {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
+  color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, var(--vp-c-bg));
+}
+.flow-body { min-width: 0; padding-top: 8px; line-height: 1.5; }
+.flow-title { font-weight: 600; color: var(--vp-c-text-1); overflow-wrap: break-word; }
+.vp-doc a.flow-title { color: var(--vp-c-text-1); font-weight: 600; text-decoration: underline; text-decoration-color: var(--vp-c-divider); text-underline-offset: 4px; transition: none; }
+.vp-doc a.flow-title:active { color: var(--tone); }
+.vp-doc a.flow-title:hover { color: var(--tone); text-decoration-color: currentColor; }
+.vp-doc a.flow-title:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; border-radius: 2px; }
+.flow-who { margin-left: 8px; font-size: 14px; color: var(--tone); }
+.vp-doc .flow-text { margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: var(--vp-c-text-2); }
+.vp-doc .flow-auto {
+  list-style: none; margin: 0; padding: 8px 16px; border-radius: 8px;
+  background: var(--vp-c-bg-soft); font-size: 15px; line-height: 1.5; color: var(--vp-c-text-1);
+}
+.vp-doc .flow-auto li { margin: 0; }
+.vp-doc .flow-auto li + li { margin-top: 4px; }
+
+@container (max-width: 540px) {
+  .flow-heads { display: none; }
+  .flow-step { grid-template-columns: 40px minmax(0, 1fr); }
+  .vp-doc .flow-auto { grid-column: 2; margin-top: 8px; padding: 8px 12px; }
+  .flow-auto::before { content: attr(aria-label); display: block; font-size: 14px; color: var(--vp-c-text-2); }
+}
+
+.vp-doc .track-steps { list-style: none; display: flex; margin: 0; padding: 0; }
+.vp-doc .track-steps li { position: relative; flex: 1 1 0; min-width: 0; margin: 0; padding: 24px 8px 0 0; line-height: 1.4; }
+.track-steps li::before { content: ''; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--flow-line); }
+.track-steps li:last-child::before { display: none; }
+.track-steps li::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--vp-c-bg); border: 3px solid var(--flow-inbound);
+}
+.track-steps li:last-child::after { background: var(--flow-outbound); border-color: var(--flow-outbound); }
+.track-steps strong { display: block; font-size: 14px; color: var(--vp-c-text-1); }
+.track-steps span { display: block; font-size: 13px; color: var(--vp-c-text-2); }
+.vp-doc .track-exit { margin: 16px 0 0; font-size: 14px; color: var(--vp-c-text-2); }
+@container (max-width: 600px) {
+  .vp-doc .track-steps { flex-direction: column; }
+  .vp-doc .track-steps li { padding: 0 0 16px 28px; }
+  .track-steps li::before { top: 8px; bottom: -8px; left: 6px; right: auto; width: 2px; height: auto; }
+  .track-steps li::after { top: 3px; }
+}
+
+/* Technical maps stay in Mermaid; give them the site's colours in both modes and stop clipped labels. */
+.mermaid { overflow-x: auto; margin: 24px 0; text-align: center; }
+.mermaid svg foreignObject { overflow: visible; }
+.mermaid svg .nodeLabel p, .mermaid svg .edgeLabel p, .mermaid svg .cluster-label p { margin: 0; line-height: 1.5; }
+.mermaid svg .node :is(rect, polygon, path) { fill: var(--vp-c-bg-soft) !important; stroke: var(--flow-inbound) !important; }
+.mermaid svg .cluster rect { fill: transparent !important; stroke: var(--vp-c-border) !important; }
+.mermaid svg :is(.nodeLabel, .edgeLabel, .cluster-label, .label) { color: var(--vp-c-text-1) !important; fill: var(--vp-c-text-1) !important; }
+.mermaid svg :is(.edgeLabel, .edgeLabel p, .labelBkg) { background-color: var(--vp-c-bg) !important; }
+.mermaid svg :is(.flowchart-link, .relationshipLine) { stroke: var(--vp-c-text-3) !important; }

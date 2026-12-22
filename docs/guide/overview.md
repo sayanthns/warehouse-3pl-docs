@@ -42,17 +42,12 @@ The app sits on top of the standard ERPNext stack:
 
 ```mermaid
 graph TD
-    A["🏭 warehouse_3pl app<br/>(custom doctypes + automation)"]
-    B["📦 ERPNext<br/>(Stock, Accounts, CRM, HR)"]
-    C["⚙️ Frappe Framework<br/>(ORM, REST API, Auth, Workflow)"]
-    D["🗄️ MariaDB + Redis"]
+    A["warehouse_3pl app<br/>(custom doctypes + automation)"]
+    B["ERPNext<br/>(Stock, Accounts, CRM, HR)"]
+    C["Frappe Framework<br/>(ORM, REST API, Auth, Workflow)"]
+    D["MariaDB + Redis"]
 
     A --> B --> C --> D
-
-    style A fill:#1565C0,color:#fff,stroke:#0D47A1
-    style B fill:#2196F3,color:#fff,stroke:#1976D2
-    style C fill:#42A5F5,color:#fff,stroke:#1E88E5
-    style D fill:#E3F2FD,stroke:#90CAF9
 ```
 
 ## Zero-Value Accounting
@@ -86,23 +81,23 @@ Clients can optionally supply their own item valuations for insurance or reporti
 
 ```mermaid
 graph TD
-    subgraph ERPNext ["📦 ERPNext"]
+    subgraph ERPNext ["ERPNext"]
         SE[Stock Entry]
         DN[Delivery Note]
         SI[Sales Invoice]
         SL[Stock Ledger]
     end
-    subgraph warehouse_3pl ["🏭 warehouse_3pl"]
-        JOB["📁 Warehouse Job Record"] --> ASN
+    subgraph warehouse_3pl ["warehouse_3pl"]
+        JOB["Warehouse Job Record"] --> ASN
         JOB --> CO
         ASN[ASN] --> RCV[Receiving]
         RCV --> PUT[Putaway Task]
         CO[Client Order] --> WAV[Wave]
         WAV --> PICK[Pick Task]
         PICK --> PACK[Pack Task]
-        BT[💰 Billing Transaction]
-        IP[⚙️ Inventory Policy]
-        RC[📋 Rate Card]
+        BT[Billing Transaction]
+        IP[Inventory Policy]
+        RC[Rate Card]
     end
     RCV -->|creates| SE
     PUT -->|creates| SE
@@ -119,70 +114,15 @@ graph TD
 
 ### Inbound
 
-```mermaid
-graph TD
-    A[📋 Create ASN] -->|Client notifies| B[📦 Create Receiving]
-    B -->|Dock staff verifies| C{Submit Receiving}
-    C -->|Automatic| D[📊 Stock Entry Created<br/>Zero value, staging warehouse]
-    C -->|Automatic| E[📋 Putaway Tasks Created<br/>One per item line]
-    C -->|Automatic| F[💰 Billing Transaction<br/>Receiving fee logged]
-    E -->|Operator moves goods| G[✅ Complete Putaway]
-    G -->|Automatic| H[📊 Material Transfer<br/>Staging → Storage Bin]
-
-    style A fill:#4CAF50,color:#fff,stroke:#388E3C
-    style B fill:#2196F3,color:#fff,stroke:#1976D2
-    style C fill:#FF9800,color:#fff,stroke:#F57C00
-    style D fill:#E3F2FD,stroke:#90CAF9
-    style E fill:#E3F2FD,stroke:#90CAF9
-    style F fill:#FFF3E0,stroke:#FFB74D
-    style G fill:#4CAF50,color:#fff,stroke:#388E3C
-    style H fill:#E3F2FD,stroke:#90CAF9
-```
+<Flow name="inbound" />
 
 ### Outbound
 
-```mermaid
-graph TD
-    A[📋 Create Client Order] -->|Submit| B{Stock Allocation}
-    B -->|Fully allocated| C[✅ Status: Allocated]
-    B -->|Partial stock| D[⚠️ Status: Confirmed]
-    C --> E[📦 Create Wave<br/>Group orders together]
-    D --> E
-    E -->|Release Wave| F[📋 Pick Tasks Created<br/>One per order]
-    F -->|Operator picks items| G[✅ Complete Pick Task]
-    G -->|Automatic| H[📦 Pack Task Created]
-    G -->|Automatic| I[💰 Picking Fee Logged]
-    H -->|Operator packs| J[✅ Complete Pack Task]
-    J -->|Automatic| K[🚚 Delivery Note Created<br/>Goods leave warehouse]
-    J -->|Automatic| L[💰 Packing + Shipping Fee]
-
-    style A fill:#4CAF50,color:#fff
-    style B fill:#FF9800,color:#fff
-    style C fill:#4CAF50,color:#fff
-    style D fill:#FFC107,color:#333
-    style E fill:#2196F3,color:#fff
-    style F fill:#E3F2FD,stroke:#90CAF9
-    style G fill:#4CAF50,color:#fff
-    style H fill:#E3F2FD,stroke:#90CAF9
-    style I fill:#FFF3E0,stroke:#FFB74D
-    style J fill:#4CAF50,color:#fff
-    style K fill:#E8F5E9,stroke:#81C784
-    style L fill:#FFF3E0,stroke:#FFB74D
-```
+<Flow name="outbound" />
 
 ### Billing
 
-```mermaid
-graph LR
-    A[🏭 Warehouse Activity] -->|Auto-logged| B[🧾 Billing Transaction]
-    B -->|Rate Card lookup| C[💲 Rate × Qty = Amount]
-    C -->|Monthly batch| D[📄 Sales Invoice]
-
-    style A fill:#2196F3,color:#fff
-    style B fill:#FF9800,color:#fff
-    style C fill:#4CAF50,color:#fff
-    style D fill:#9C27B0,color:#fff
-```
+<Flow name="charge" />
 
 ## Custom Doctypes
 

@@ -31,114 +31,17 @@ Whether you work on the warehouse floor, in the office, or manage operations, th
 | Export to Excel, or import ASNs and bins | [Excel Import & Export](/user/excel-import-export) |
 | Check barcode and RFID support | [Barcode & RFID](/user/barcode-rfid) |
 
-## Workflow Flowchart
-
-The full process on one page, from set-up to invoice.
-
-![WMS end-to-end workflow](/screenshots/wms_workflow_flowchart.png)
-
-<a href="/downloads/WMS-Workflow-Flowchart.pdf" download>Download the flowchart (PDF)</a>
-
 ## How the System Works — End to End
 
 Every warehouse operation follows this flow. The **Warehouse Job Record** sits at the center, connecting all the pieces together:
 
-```mermaid
-graph TD
-    JOB["📁 Warehouse Job Record<br/>Central tracking document"]
+<Flow name="endToEnd" />
 
-    subgraph SETUP ["⚙️ One-Time Setup"]
-        S1[👤 Create Client Account] --> S2[📦 Add Items + Client SKUs]
-        S2 --> S3[🏭 Set Up Warehouses & Bins]
-        S3 --> S4[📋 Configure Inventory Policy]
-        S4 --> S5[💲 Create Rate Card]
-    end
-
-    subgraph INBOUND ["📥 Inbound — Goods Coming In"]
-        A[📋 Create ASN<br/>Client notifies of shipment] -->|Truck arrives| B[📦 Receiving<br/>Count and check goods at dock]
-        B -->|Auto-created| C[📋 Putaway Tasks<br/>Move goods to storage bins]
-        B -->|Auto-created| B2[💰 Receiving charge logged]
-        C -->|Operator completes| C2[📊 Stock moved to bin]
-    end
-
-    subgraph OUTBOUND ["📤 Outbound — Goods Going Out"]
-        D[🛒 Create Client Order<br/>Client requests shipment] -->|Submit allocates stock| E[📦 Create Wave<br/>Group orders for picking]
-        E -->|Release wave| F[🗂️ Pick Tasks<br/>Operators collect items from bins]
-        F -->|Complete pick| G[📦 Pack Tasks<br/>Pack items into cartons]
-        G -->|Complete pack| H[🚚 Delivery Note Created<br/>Goods leave warehouse]
-        G -->|Auto-created| H2[💰 Pick + Pack + Ship charges]
-    end
-
-    subgraph BILLING ["💰 Billing & Review"]
-        I[📊 Review Billing Transactions]
-        I --> J[📄 Generate Sales Invoice]
-        J --> K[📈 Check Job P&L]
-    end
-
-    S5 --> JOB
-    JOB --> A
-    JOB --> D
-    C2 --> D
-    H --> I
-    I --> K
-
-    style JOB fill:#1565C0,color:#fff,stroke:#0D47A1,stroke-width:3px
-    style S1 fill:#78909C,color:#fff
-    style S2 fill:#78909C,color:#fff
-    style S3 fill:#78909C,color:#fff
-    style S4 fill:#78909C,color:#fff
-    style S5 fill:#78909C,color:#fff
-    style A fill:#4CAF50,color:#fff
-    style B fill:#2196F3,color:#fff
-    style C fill:#E3F2FD,stroke:#90CAF9
-    style B2 fill:#FFF3E0,stroke:#FFB74D
-    style C2 fill:#E8F5E9,stroke:#81C784
-    style D fill:#4CAF50,color:#fff
-    style E fill:#2196F3,color:#fff
-    style F fill:#FF9800,color:#fff
-    style G fill:#9C27B0,color:#fff
-    style H fill:#4CAF50,color:#fff
-    style H2 fill:#FFF3E0,stroke:#FFB74D
-    style I fill:#FFF3E0,stroke:#FFB74D
-    style J fill:#9C27B0,color:#fff
-    style K fill:#E8F5E9,stroke:#81C784
-```
+<a href="/downloads/WMS-Workflow-Flowchart.pdf" download>Download this flow as a one-page PDF</a>
 
 ## Typical Day-to-Day Workflow
 
-```mermaid
-graph TD
-    subgraph MORNING ["☀️ Morning — Inbound"]
-        A[📋 Create ASN<br/>Client notifies of shipment] -->|Truck arrives| B[📦 Receiving<br/>Count and check goods]
-        B -->|Auto| C[📋 Putaway Tasks<br/>Move goods to storage bins]
-        B -->|Auto| BC[💰 Receiving charge logged]
-    end
-    subgraph AFTERNOON ["🌤️ Afternoon — Outbound"]
-        D[🛒 Create Client Order<br/>Client requests shipment] -->|Submit| E[📦 Create Wave<br/>Group orders for picking]
-        E -->|Release| F[🗂️ Pick Tasks<br/>Operators collect items]
-        F -->|Complete| G[📦 Pack Tasks<br/>Pack into cartons]
-        G -->|Complete| H[🚚 Goods Shipped<br/>Delivery Note created]
-    end
-    subgraph EOD ["🌙 End of Day"]
-        I[💰 Review Billing<br/>Check daily charges]
-        J[📊 Review Reports<br/>Stock levels & activity]
-    end
-    C --> D
-    H --> I
-    H --> J
-
-    style A fill:#4CAF50,color:#fff
-    style B fill:#2196F3,color:#fff
-    style C fill:#E3F2FD,stroke:#90CAF9
-    style BC fill:#FFF3E0,stroke:#FFB74D
-    style D fill:#4CAF50,color:#fff
-    style E fill:#2196F3,color:#fff
-    style F fill:#FF9800,color:#fff
-    style G fill:#9C27B0,color:#fff
-    style H fill:#4CAF50,color:#fff
-    style I fill:#FFF3E0,stroke:#FFB74D
-    style J fill:#E3F2FD,stroke:#90CAF9
-```
+<Flow name="day" />
 
 ### Morning -- Inbound
 

@@ -135,23 +135,7 @@ Stock Entries and Delivery Notes also have a **Warehouse Job** custom field for 
 
 ## Job Status Lifecycle
 
-```mermaid
-graph LR
-    A[Created] -->|Work begins| B[Confirmed]
-    B -->|Goods arriving/shipping| C[In Progress]
-    C -->|All work done| D[Invoiced]
-    D -->|Payment received| E[Completed]
-    E --> F[Closed]
-    C -->|Cancel| G[Cancelled]
-
-    style A fill:#9E9E9E,color:#fff
-    style B fill:#2196F3,color:#fff
-    style C fill:#FF9800,color:#fff
-    style D fill:#9C27B0,color:#fff
-    style E fill:#4CAF50,color:#fff
-    style F fill:#607D8B,color:#fff
-    style G fill:#F44336,color:#fff
-```
+<StatusTrack name="job" />
 
 | Status | Meaning |
 |--------|---------|
