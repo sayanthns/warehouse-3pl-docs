@@ -74,7 +74,7 @@ You can create a new rate card for a client without deleting the old one. Just s
 :::
 
 ::: warning
-If a client has no active rate card, the system creates no charges and does not warn you. The same happens if an activity is missing from the rate card or uses the wrong unit. Use **Per Unit** for Receiving, Picking and Packing, and **Per Order** for Shipping.
+If a client has no active rate card, the system creates no charges and shows an orange **Charge not created** message when work is completed. The same happens if an activity is missing from the rate card or uses the wrong unit. Use **Per Unit** for Receiving, Picking and Packing, and **Per Order** for Shipping. If an activity is free for this client, add it with rate 0 and no message appears.
 :::
 
 ## How Rates Are Used

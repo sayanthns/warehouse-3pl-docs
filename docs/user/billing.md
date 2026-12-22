@@ -105,7 +105,7 @@ Billing transactions are linked to their source documents. If the source documen
 Yes, if you need to add a special charge (like a handling fee or surcharge), you can create a billing transaction manually. But for standard activities, always let the system create them automatically.
 
 ::: warning
-If a client's rate card is missing or inactive, the system does not create billing transactions and does not warn you, so the work goes unbilled. Check the [Rate Card](/user/rate-card) page to make sure each active client has an active rate card that covers every activity.
+If a client's rate card is missing or inactive, the system does not create billing transactions, so the work goes unbilled. The person completing the work sees an orange **Charge not created** message and should tell the billing team. Check the [Rate Card](/user/rate-card) page to make sure each active client has an active rate card that covers every activity.
 :::
 
 ## Viewing Billing on a Job Record

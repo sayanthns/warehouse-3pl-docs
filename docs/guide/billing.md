@@ -48,7 +48,7 @@ When a billable activity is completed, the system looks up the rate as follows:
 4. If there is no matching row, or its rate and minimum charge are both 0, no Billing Transaction is created
 
 ::: warning
-A missing rate leaves no record and shows no warning, so the work goes unbilled. Before generating invoices, check that the client's Rate Card covers every activity, and compare completed Receivings, Pick Tasks and Pack Tasks with the Billing Transactions. Adding the rate later does not create the missed charges. Add those by hand.
+A missing rate leaves no record, so the work goes unbilled. The user who completes the work sees an orange **Charge not created** message with the client, activity and reason, but the work is not blocked. A row with rate 0 means the activity is free, so it shows no message. Before generating invoices, check that the client's Rate Card covers every activity, and compare completed Receivings, Pick Tasks and Pack Tasks with the Billing Transactions. Adding the rate later does not create the missed charges. Add those by hand.
 :::
 
 ### Rate Card Versioning

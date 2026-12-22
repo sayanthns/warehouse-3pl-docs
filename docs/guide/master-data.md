@@ -232,7 +232,7 @@ A Rate Card defines the service rates charged to a specific client. Each billabl
 ![Rate Cards](/screenshots/user_ratecard_list.jpg)
 
 ::: info
-If the client has no active Rate Card, or the Rate Card has no row for the activity in the right unit, **no Billing Transaction is created** and no warning is shown. Use **Per Unit** for Receiving, Picking and Packing, and **Per Order** for Shipping.
+If the client has no active Rate Card, or the Rate Card has no row for the activity in the right unit, **no Billing Transaction is created**. The user who completes the work sees an orange **Charge not created** message. A row with rate 0 means the activity is free, so it shows no message. Use **Per Unit** for Receiving, Picking and Packing, and **Per Order** for Shipping.
 :::
 
 ### Example Rate Card — TechGear Inc
