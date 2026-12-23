@@ -54,7 +54,8 @@ Click the **+ Add Client Order** button.
 In the items table, click **Add Row** for each product to ship:
 
 - **Item** -- Select the item. Example: "Organic Almond Milk 1L"
-- **Qty** -- How many to ship. Example: "150"
+- **Qty** -- How many to ship, in the unit below. Example: "150"
+- **UOM** -- Filled in from the item. Change it to order in boxes or pallets
 - **Client SKU** -- (Optional) The client's product code. If [Client Items](/user/items) are set up, this fills in automatically.
 
 Repeat for each item in the order.
@@ -75,10 +76,10 @@ When you submit a client order, the system checks if the requested items are ava
 
 **Stock Allocation**
 
-The system looks at current stock levels and tries to reserve (allocate) the items for this order. For each item line, it sets the **Allocated Qty** -- how many units have been reserved from available stock.
+The system looks at current stock levels and tries to reserve (allocate) the items for this order. For each item line, it sets the **Allocated (Stock UOM)** -- how many have been reserved from available stock, always in the item's stock unit. An order for 5 boxes of 12 shows 60.
 
-- If **Allocated Qty = Ordered Qty** -- full stock is available
-- If **Allocated Qty < Ordered Qty** -- not enough stock for this item
+- If it covers the ordered quantity -- full stock is available
+- If it is less -- not enough stock for this item
 
 The order status depends on the allocation result:
 
@@ -91,9 +92,9 @@ The order status depends on the allocation result:
 
 ## Understanding Allocation
 
-Look at the items table after submitting. You will see an **Allocated Qty** column:
+Look at the items table after submitting. You will see an **Allocated (Stock UOM)** column:
 
-| Item | Ordered Qty | Allocated Qty | Status |
+| Item | Ordered Qty | Allocated (Stock UOM) | Status |
 |---|---|---|---|
 | Almond Milk 1L | 150 | 150 | Fully allocated |
 | Oat Milk 1L | 100 | 60 | Short 40 units |

@@ -48,7 +48,8 @@ Click the **+ Add ASN** button in the top-right corner.
 In the items table, click **Add Row** for each product in the shipment:
 
 - **Item Code** -- Select the item. Example: "ALM-MILK-1L"
-- **Expected Qty** -- How many units are coming. Example: "500"
+- **Expected Qty** -- How many are coming, in the unit below. Example: "500"
+- **UOM** -- Filled in from the item. Change it if the client counts in boxes or pallets: 5 boxes of 12 are received as 60 pieces. The unit must be in the item's UOMs table
 - **Lot No** -- (Optional) The batch or lot number, if known. Example: "LOT-2026-0401"
 - **Expiry Date** -- (Optional) When this batch expires. Important for food and medicine.
 

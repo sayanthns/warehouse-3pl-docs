@@ -78,7 +78,7 @@ A **Receiving** document records the actual physical receipt of goods at the doc
 3. Set **Client** and **Receiving Date**
 4. Set **Target Warehouse** (usually the Staging zone)
 5. Add or verify items in the **Items** table:
-   - **Item**, **Received Qty**, **UOM**
+   - **Item**, **Received Qty** in the item's stock unit (ASN lines in boxes or pallets are converted)
    - **Batch** / **Serial No** if applicable
    - **Condition** (Good / Damaged / Quarantine)
    - **Temperature on Arrival** (for cold chain items)
