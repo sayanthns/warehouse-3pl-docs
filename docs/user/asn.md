@@ -87,7 +87,9 @@ When you submit an ASN:
 |---|---|
 | **Draft** | ASN is being created, not yet confirmed |
 | **Confirmed** | ASN is submitted, waiting for goods to arrive |
-| **Received** | Goods have arrived and been checked in (see [Receiving](/user/receiving)) |
+| **Receiving** | Part of the goods has arrived. The rest can still be received |
+| **Received** | Everything has arrived and been checked in (see [Receiving](/user/receiving)) |
+| **Closed** | A supervisor closed the ASN because the rest is not coming |
 | **Cancelled** | ASN was cancelled (shipment not coming) |
 
 ## Common Situations
@@ -101,6 +103,12 @@ If the client says "we are sending 500 units" but later changes it to 400:
 ### Client adds more items to the same shipment
 
 Click **Add Row** in the items table to add more items to the ASN.
+
+### Only part of the shipment arrives
+
+Receive what arrived. The ASN moves to **Receiving** and stays open. When the rest comes, click **Actions > Create Receiving** again: the form shows only what is still missing.
+
+If the rest is not coming, a supervisor clicks **Actions > Close**. Use **Actions > Reopen** if it arrives after all.
 
 ### Shipment does not arrive on the expected date
 

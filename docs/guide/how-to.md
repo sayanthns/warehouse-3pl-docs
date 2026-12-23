@@ -52,7 +52,7 @@ A short shipment occurs when the supplier ships fewer units than stated on the P
 | Accept short ship | Close the ASN manually; file claims separately |
 | Cancel balance | Cancel remaining ASN lines; update client's PO |
 
-6. **Update ASN** — Close or partially cancel the ASN per client instructions
+6. **Update ASN** — If the rest is not coming, click **Actions > Close** on the ASN
 7. **Document** — Attach any carrier/supplier correspondence to the ASN
 
 ::: warning

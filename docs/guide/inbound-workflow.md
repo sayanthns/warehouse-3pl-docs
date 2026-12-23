@@ -115,9 +115,9 @@ Once submitted, the Receiving cannot be edited. If you need to correct quantitie
 | Scenario | System Behavior |
 |----------|----------------|
 | Received = Expected | ASN status → Received |
-| Received < Expected | ASN status → Partially Received; open qty remains |
-| Received > Expected | System allows over-receipt; ASN shows surplus |
-| Item not on ASN | Can be added; ASN shows as unexpected receipt |
+| Received < Expected | ASN status → Receiving. The next Receiving shows only what is still missing. A supervisor can **Close** the ASN if the rest is not coming |
+| Received > Expected | Allowed. ASN status → Received once every item is covered |
+| Item not on ASN | Can be added. It does not count towards the items on the ASN |
 
 ---
 
