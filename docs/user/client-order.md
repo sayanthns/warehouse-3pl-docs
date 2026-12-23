@@ -110,10 +110,11 @@ If an item is short:
 | **Confirmed** | Order is submitted, stock check in progress |
 | **Allocated** | All stock is reserved and ready |
 | **Partially Allocated** | Some items reserved, some short |
-| **In Wave** | Order has been added to a [Wave](/user/wave) for picking |
+| **Picking** | The [Wave](/user/wave) is released and picking has started |
 | **Picked** | All items have been picked from bins |
-| **Packed** | All items have been packed |
-| **Shipped** | Order has left the warehouse |
+| **Packing** | Packing has started |
+| **Packed** | All items are packed, waiting to leave |
+| **Shipped** | The Delivery Note is created and the goods have left |
 | **Cancelled** | Order was cancelled |
 
 ## Common Situations

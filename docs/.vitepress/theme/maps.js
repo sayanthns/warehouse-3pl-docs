@@ -11,7 +11,7 @@ const order = { icon: 'order', title: 'Client order', sub: 'Office', link: L('cl
 const wave = { icon: 'wave', title: 'Wave', sub: 'Office', link: L('wave') }
 const pick = { icon: 'pick', title: 'Pick', sub: 'Picker', link: L('pick-pack'), charge: true }
 const pack = { icon: 'pack', title: 'Pack', sub: 'Packer', link: L('pick-pack'), charge: true }
-const note = { icon: 'ship', title: 'Delivery note', sub: 'Automatic', auto: true }
+const note = { icon: 'ship', title: 'Delivery note', sub: 'Dispatch', link: L('pick-pack'), charge: true }
 
 const setup = {
   name: 'Set-up', tone: 'setup',

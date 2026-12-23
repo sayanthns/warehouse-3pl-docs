@@ -32,7 +32,8 @@ const outbound = {
     { icon: 'order', title: 'Create the client order', who: 'Office', link: '/user/client-order.html', text: 'Items, quantity and ship-by date', auto: ['Stock allocated on submit', 'Warns if stock is short; the order stays Confirmed'] },
     { icon: 'wave', title: 'Release a wave', who: 'Office', link: '/user/wave.html', text: 'Group orders to pick together', auto: ['Pick task created for each order'] },
     { icon: 'pick', title: 'Pick the items', who: 'Picker', link: '/user/pick-pack.html', text: 'Collect the quantity from each location', auto: ['Pack task created', 'Picking charge logged'] },
-    { icon: 'pack', title: 'Pack the order', who: 'Packer', link: '/user/pick-pack.html', text: 'Check the items, cartons and weight', auto: ['Delivery note created and stock reduced', 'Packing and shipping charges logged'] },
+    { icon: 'pack', title: 'Pack the order', who: 'Packer', link: '/user/pick-pack.html', text: 'Check the items, cartons and weight', auto: ['Order marked Packed', 'Packing charge logged'] },
+    { icon: 'ship', title: 'Ship the order', who: 'Dispatch', link: '/user/pick-pack.html', text: 'Create the delivery note when the goods leave', auto: ['Stock reduced', 'Order marked Shipped', 'Shipping charge logged'] },
   ],
 }
 
@@ -102,7 +103,8 @@ export const flows = {
         { icon: 'order', title: 'Create the client order', text: '50 × Widget-A to Customer XYZ' },
         { icon: 'wave', title: 'Release the wave', auto: ['Pick task: A-03-02, quantity 50'] },
         { icon: 'pick', title: 'Complete the pick', auto: ['Pack task', 'Pick fee $50.00'] },
-        { icon: 'pack', title: 'Complete the pack', auto: ['Delivery note', 'Pack and ship fee $150.00'] },
+        { icon: 'pack', title: 'Complete the pack', auto: ['Pack fee charged'] },
+        { icon: 'ship', title: 'Create the delivery note', auto: ['Order shipped', 'Ship fee charged. Pack and ship: $150.00'] },
       ] },
       { name: 'Result', note: 'On the job record', tone: 'billing', steps: [
         { icon: 'report', title: 'Open the job overview', auto: ['In 680, out 50, balance 630', 'Revenue $350, profit $350 (100%)'] },
@@ -116,7 +118,8 @@ export const tracks = {
     steps: [
       { name: 'Draft', when: 'Order saved' }, { name: 'Confirmed', when: 'Submitted' },
       { name: 'Allocated', when: 'All stock found' }, { name: 'Picking', when: 'Wave released' },
-      { name: 'Packing', when: 'Pick complete' }, { name: 'Shipped', when: 'Pack complete' },
+      { name: 'Picked', when: 'Pick complete' }, { name: 'Packing', when: 'Packing started' },
+      { name: 'Packed', when: 'Pack complete' }, { name: 'Shipped', when: 'Delivery note created' },
       { name: 'Closed', when: 'Billing done' },
     ],
     exit: { name: 'Cancelled', when: 'is possible from Confirmed or Allocated.' },

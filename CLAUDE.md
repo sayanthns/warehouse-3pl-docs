@@ -32,7 +32,8 @@ docs/
 ├── index.md                    # Landing page
 ├── .vitepress/config.mjs       # VitePress config (nav, sidebar, theme)
 ├── public/screenshots/         # App screenshots (user_*.jpg = current look, demo site)
-├── public/downloads/           # Sample import files, flowchart PDF
+├── public/downloads/           # Sample import files, flowchart PDF, demo APK
+├── public/videos/              # How-to videos (source: Tools/Video Generator/projects/wms-mobile-app)
 ├── guide/                      # Developer / Architecture docs (8 pages)
 │   ├── overview.md             # System architecture, doctype list
 │   ├── end-to-end-flow.md      # Full workflow with Mermaid diagrams
@@ -42,7 +43,7 @@ docs/
 │   ├── billing.md              # Rate cards, billing transactions
 │   ├── policy-engine.md        # FIFO/FEFO allocation rules
 │   └── how-to.md               # Practical implementation guides
-└── user/                       # User operation guides (17 pages)
+└── user/                       # User operation guides (18 pages)
     ├── index.md                # Quick nav table + workflow overview
     ├── client-setup.md         # Creating 3PL client accounts
     ├── items.md                # Adding items and SKU mapping
@@ -59,6 +60,7 @@ docs/
     ├── billing.md              # Billing transactions
     ├── reports.md              # Stock reports
     ├── excel-import-export.md  # Export at each stage, ASN and bin import
+    ├── mobile-app.md           # Phone app: video, APK download, five steps
     └── barcode-rfid.md         # Barcode and RFID scope
 ```
 

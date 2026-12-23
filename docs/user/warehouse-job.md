@@ -31,54 +31,27 @@ You don't *have* to create a Job Record for every small transaction. It's most u
 
 3. Click **Save**
 
-## The Overview Dashboard
+## The Overview
 
-Once a Job Record has linked documents, the **Overview** tab shows a live dashboard with colored KPI cards, linked document badges, and a warehouse balance bar:
+Once a Job Record has linked documents, the **Overview** tab shows where the job stands:
 
-The dashboard shows:
+![Job overview](/screenshots/user_job_overview.jpg)
 
-```
-┌─────────────────────────────────────────────────────────┐
-│  TechGear Inc                              [In Progress] │
-│  WH/26/04/0001 · 2026-04-03                             │
-├──────────────┬──────────┬──────────┬────────────────────┤
-│    680       │    0     │ $ 435.00 │    $ 435.00        │
-│   Stock In   │ Stock Out│ Revenue  │ Gross Profit (100%)│
-├──────────────┴──────────┴──────────┴────────────────────┤
-│ [1 ASN] [1 Receiving] [1 Orders] [4 Billing] [0 DN]    │
-├─────────────────────────────────────────────────────────┤
-│ Balance in Warehouse:                        680 units  │
-└─────────────────────────────────────────────────────────┘
-```
-
-- Four colored **KPI cards** at the top: Stock In (blue), Stock Out (orange), Revenue (green), Gross Profit (green/red)
-- Clickable **badge links** for each document type — click to jump to the filtered list
-- A **balance bar** at the bottom showing current warehouse stock for this job
-
-### What the cards show
-
-| Card | What it means |
+| Part | What it shows |
 |------|--------------|
-| **Stock In** | Total units received into the warehouse for this job |
-| **Stock Out** | Total units shipped out (via Delivery Notes) |
-| **Revenue** | The job's Sales Invoices, plus charges that are not on one of them yet |
-| **Gross Profit** | Revenue minus costs (Purchase Invoices linked to this job) |
-
-### Linked document badges
-
-Click any badge to jump to the filtered list:
-
-- **ASN** — All Advance Shipment Notices for this job
-- **Receiving** — All Receiving documents
-- **Orders** — All Client Orders
-- **Billing** — All Billing Transactions
-- **Delivery Notes** — All Delivery Notes
+| **Revenue** | The job's Sales Invoices, plus charges that are not on one of them yet, without VAT |
+| **Cost** | Purchase Invoices and expenses linked to this job |
+| **Gross profit** | Revenue minus cost. Red means a loss |
+| **Still to invoice** | Charges that are not on an invoice yet |
+| **Goods** | Units received, put away, picked, packed and shipped, and how many are still in the warehouse |
+| **Latest orders** | The newest Client Orders with their status. Click one to open it |
+| **Documents** | How many documents of each type the job has. Click one to open the filtered list |
 
 ## The Five Tabs
 
 ### Tab 1: Overview
 
-The dashboard described above. Updated every time you open the form.
+The screen described above. Updated every time you open the form.
 
 ### Tab 2: Details
 
@@ -100,7 +73,7 @@ Three child tables for operational tracking:
 
 Shows all stock movements linked to this job:
 
-- Click **Fetch Stock Movements** to pull data from Receivings and Delivery Notes
+- The table fills itself from Receivings and Delivery Notes when you open the job
 - The table shows: Item, Qty In, Qty Out, Warehouse, Batch, Date
 - Summary fields below: **Total In Qty**, **Total Out Qty**, **Balance Qty**
 
@@ -159,8 +132,8 @@ Here's how a typical job flows from start to finish:
 6. **Operators put away** goods to bins (Complete Putaway Tasks)
 7. **Client sends an order**: You create a Client Order from the job, add items
 8. **You create a Wave**, release it — Pick Tasks appear for operators
-9. **Operators pick and pack** — Pack Task creates Delivery Note automatically
-10. **Check the Job's Overview tab**: Stock In = 680, Stock Out = 150, Revenue = $435, GP = $435
+9. **Operators pick and pack**, then create the Delivery Note when the goods leave
+10. **Check the Job's Overview tab**: Received = 680, Shipped = 150, Revenue = $435, Gross profit = $435
 
 All of this is visible from a single Job Record.
 

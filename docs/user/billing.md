@@ -14,6 +14,7 @@ Charges for receiving, picking, packing and shipping are created automatically a
 | A [pick task](/user/pick-pack) is completed | **Picking** charge |
 | A [pack task](/user/pick-pack) is completed | **Packing** charge |
 | An order is shipped | **Shipping** charge |
+| An extra service is ticked on a receiving, pick or pack | A charge for that service, such as **Shrink Wrap** |
 | You add it by hand each month | **[Storage](#storage-charges)** charge |
 
 ## How to View Billing Transactions
@@ -114,6 +115,17 @@ Yes, if you need to add a special charge (like a handling fee or surcharge), you
 If a client's rate card is missing or inactive, the system does not create billing transactions, so the work goes unbilled. The person completing the work sees an orange **Charge not created** message and should tell the billing team. Check the [Rate Card](/user/rate-card) page to make sure each active client has an active rate card that covers every activity.
 :::
 
+## Invoice Several Charges Together
+
+1. Open **Billing Transaction List**. Charges that still need an invoice show **To Invoice**
+2. Filter by **Client**, then tick the charges you want on the invoice
+3. Click **Actions > Create Sales Invoice**
+4. Check the draft invoice and submit it. The charges then show **Invoiced**
+
+All ticked charges must belong to the same client. A charge that is already invoiced cannot be invoiced again.
+
+For one job, you can also open the Job Record and click **Create > Sales Invoice**. It lists all charges of the job that are not invoiced yet.
+
 ## Viewing Billing on a Job Record
 
 If you use [Warehouse Job Records](/user/warehouse-job), you can see all billing for a specific job in one place:
@@ -130,5 +142,5 @@ This is the easiest way to check if a job is profitable.
 
 Billing transactions feed into your invoicing process:
 - At the end of the billing period, review all transactions for each client
-- Generate an invoice based on the total charges. For one job, open the Job Record and click **Create > Sales Invoice**: it lists the job's charges that are not invoiced yet
+- Create the invoice from the charges, as described in [Invoice Several Charges Together](#invoice-several-charges-together)
 - Share with the client for payment

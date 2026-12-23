@@ -8,7 +8,7 @@ This page lists what the system supports today and what is added as part of a pr
 | One or more barcodes per item | Available |
 | Scan items on Stock Entry, Delivery Note, Pick List and Stock Reconciliation | Available |
 | Printed labels for items, bins and pallets | Needs set-up for your label size and printer |
-| Scanning on the Receiving, Putaway, Pick Task and Pack Task screens | Not included; project addition |
+| Scan while receiving, putting away and picking | Available in the [mobile app](/user/mobile-app) |
 | RFID readers and tags | Not included; separate integration |
 
 ## Bin barcodes

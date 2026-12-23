@@ -8,7 +8,7 @@ The Warehouse 3PL billing system is activity-based: each billable warehouse oper
 
 <Flow name="charge" />
 
-Billing Transactions are created **automatically** — warehouse staff do not need to do anything special. The charge is logged when a Receiving is submitted, a Pick Task is completed or a Pack Task is completed. Releasing a Wave creates Pick Tasks but no charge.
+Billing Transactions are created **automatically** — warehouse staff do not need to do anything special. The charge is logged when a Receiving is submitted, a Pick Task or Pack Task is completed, or the Delivery Note is created. **Extra Services** ticked on a Receiving, Pick Task or Pack Task add a charge each. Releasing a Wave creates Pick Tasks but no charge.
 
 ::: info
 The app does not lock Billing Transactions, so users with write access can edit them. To keep a clear audit trail, correct a wrong charge by adding one with a negative **Qty**, then add the correct charge.
@@ -23,7 +23,7 @@ The app does not lock Billing Transactions, so users with write access can edit 
 | **Receiving** | Receiving submitted | Per unit received | Unloading, counting, and checking inbound goods |
 | **Pick** | Pick Task completed | Per unit picked | Selecting items from bins for an order |
 | **Pack** | Pack Task completed | Per unit packed | Packing items into cartons/pallets |
-| **Ship** | Pack Task completed | Per shipment | Generating Delivery Note, labeling, handoff to carrier |
+| **Ship** | Delivery Note created from the Pack Task | Per shipment | Generating Delivery Note, labeling, handoff to carrier |
 | **Storage** | Manual entry | Per pallet | Ongoing storage occupancy charge |
 | **VAS** (Kitting, Labeling, QC, Repacking, Shrink Wrap) | Manual entry | Any unit | Value-added services, one activity type each |
 

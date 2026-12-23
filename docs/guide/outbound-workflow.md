@@ -58,7 +58,7 @@ When the Client Order is submitted, the system automatically **allocates invento
 4. Order status changes to **Allocated**
 
 ::: warning
-If there is insufficient stock to fulfill the order, submission will fail with an "Insufficient Stock" error. You can submit a partial order by reducing the quantity, or wait for inbound stock to arrive.
+If there is not enough stock, the order is still submitted. It shows "Some items could not be fully allocated" and stays **Confirmed** instead of Allocated.
 :::
 
 ### Order Status Lifecycle
@@ -69,8 +69,10 @@ If there is insufficient stock to fulfill the order, submission will fail with a
 | Confirmed | Under review, not yet allocated | Manual |
 | Allocated | Stock reserved for this order | Submit |
 | Picking | Pick Tasks created and in progress | Wave Release |
-| Packing | All picks done, Pack Task created | Pick complete |
-| Shipped | Delivery Note created | Pack complete |
+| Picked | All picks done, Pack Task created | Pick complete |
+| Packing | Packing started | Pack Task started |
+| Packed | Packed and waiting to leave | Pack complete |
+| Shipped | Delivery Note created | Create Delivery Note |
 | Closed | Billing done, order complete | Manual / Auto |
 | Cancelled | Order cancelled, allocation released | Cancel |
 
@@ -157,7 +159,7 @@ If a bin has fewer items than expected:
 
 Once all Pick Tasks for an order are completed:
 
-1. The Client Order status changes to **Packing**
+1. The Client Order status changes to **Picked**
 2. A **Pack Task** is automatically created for the order
 
 ---
@@ -176,23 +178,24 @@ A **Pack Task** instructs the packer to verify, consolidate, and package the pic
    - **Package Weight** (each)
    - **Package Dimensions** (for carrier rate shopping)
    - **Tracking Numbers** (entered after label generation)
-5. Click **Complete Pack Task**
+5. Tick the **Extra Services** that were done
+6. Click **Complete Packing**
+7. When the goods leave, click **Create Delivery Note**
 
 ![Pack Task List](/screenshots/user_pack_list.jpg)
 
-### What Happens on Complete Pack
+### What Happens on Complete Packing
 
-Completing a Pack Task triggers:
+1. **Billing Transactions** are created: Pack (Qty × Pack Rate from the Rate Card), and one for each ticked extra service. The Pick charge was already created when the Pick Task was completed
+2. Client Order status → **Packed**
 
-1. **Delivery Note** is created in ERPNext:
-   - Items move from bin warehouses to Dispatch warehouse
-   - Delivery Note is in Submitted state
-   - Client Order is linked
-2. **Billing Transactions** are created:
-   - Pack: Qty × Pack Rate (from Rate Card)
-   - Ship: 1 × Shipping Rate per shipment
-   - The Pick charge was already created when the Pick Task was completed
+### What Happens on Create Delivery Note
+
+1. A submitted **Delivery Note** is created in ERPNext, linked to the Client Order and the Warehouse Job. Stock is reduced
+2. The **Shipping** charge is created: 1 × Shipping Rate
 3. Client Order status → **Shipped**
+
+Cancelling the Delivery Note sets the order back to **Packed**.
 
 ::: tip
 If you generate shipping labels from a carrier API (FedEx, UPS, ShipStation), the tracking numbers can be automatically populated into the Pack Task and passed to the Delivery Note.

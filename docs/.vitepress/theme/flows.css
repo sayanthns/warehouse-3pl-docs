@@ -74,6 +74,9 @@
 .track-steps li:last-child::after { background: var(--flow-outbound); border-color: var(--flow-outbound); }
 .track-steps strong { display: block; font-size: 14px; color: var(--vp-c-text-1); }
 .track-steps span { display: block; font-size: 13px; color: var(--vp-c-text-2); }
+.vp-doc .track-steps:has(li:nth-child(8)) li { padding-right: 2px; }
+.track-steps:has(li:nth-child(8)) strong { font-size: 12.5px; letter-spacing: -0.01em; }
+.track-steps:has(li:nth-child(8)) span { font-size: 12px; }
 .vp-doc .track-exit { margin: 16px 0 0; font-size: 14px; color: var(--vp-c-text-2); }
 @container (max-width: 600px) {
   .vp-doc .track-steps { flex-direction: column; }
@@ -123,3 +126,9 @@ a.map-node:focus-visible > rect { stroke: var(--vp-c-text-1); stroke-width: 3; }
 .map-key { display: inline-grid; place-items: center; width: 20px; height: 20px; }
 .map-key.auto { height: 14px; border: 1.5px dashed var(--vp-c-text-2); border-radius: 4px; }
 .map-key.charge { color: var(--flow-billing); border: 1.25px solid currentColor; border-radius: 50%; }
+
+/* Video and phone screenshots on the mobile app page */
+.vp-doc .guide-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #1f4fc2; }
+.vp-doc .phone-shots p { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 660px; }
+.vp-doc .phone-shots br { display: none; }
+.vp-doc .phone-shots img { width: 100%; border: 1px solid var(--vp-c-divider); border-radius: 14px; }

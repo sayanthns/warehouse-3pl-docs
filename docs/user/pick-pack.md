@@ -4,6 +4,10 @@ This page covers two related tasks:
 - **Pick Tasks** -- collecting items from warehouse bins
 - **Pack Tasks** -- verifying and packing items into cartons for shipping
 
+::: tip On the phone
+Pickers and packers can do all of this from the [mobile app](/user/mobile-app#pick).
+:::
+
 ---
 
 ## Part 1: Pick Tasks
@@ -56,8 +60,9 @@ Click on a task to see the details:
 
 Once you have picked everything:
 1. Return to the task in the system
-2. Click the **Complete** button
-3. The status changes to "Completed"
+2. Tick any extra work you did in the **Extra Services** table
+3. Click **Complete Picking**
+4. The task changes to "Complete" and the order to "Picked"
 
 ::: tip
 Work through the pick list in bin order (the bins are usually sorted by location). This minimizes walking back and forth across the warehouse.
@@ -70,8 +75,8 @@ Work through the pick list in bin order (the bins are usually sorted by location
 When you complete a pick task:
 
 1. **A Pack Task is created** -- The system automatically creates a [Pack Task](#part-2-pack-tasks) for the picked items.
-2. **A Billing Transaction is created** -- The system charges the picking fee based on the client's [Rate Card](/user/rate-card).
-3. **Stock is updated** -- The system records that items have been removed from the storage bins.
+2. **The Client Order status updates** -- The order moves to "Picked".
+3. **Billing Transactions are created** -- The system charges the picking fee, and each extra service you ticked, from the client's [Rate Card](/user/rate-card).
 :::
 
 ### Common Pick Task Problems
@@ -143,8 +148,13 @@ Click on a task to see:
 
 Once everything is packed:
 1. Return to the task in the system
-2. Click the **Complete** button
-3. The status changes to "Completed"
+2. Tick any extra work you did, such as wrapping, in the **Extra Services** table
+3. Click **Complete Packing**
+4. The task changes to "Complete" and the order to "Packed"
+
+#### Step 6: Ship the order
+
+When the goods leave, click **Create Delivery Note** on the Pack Task. The order moves to "Shipped".
 
 ### What Happens When a Pack Task is Completed?
 
@@ -152,10 +162,16 @@ Once everything is packed:
 
 When you complete a pack task:
 
-1. **A Delivery Note is created** -- This is the official record that goods have left the warehouse. It records what was shipped, to whom, and when.
-2. **A Billing Transaction is created** -- The system charges the packing fee and shipping fee based on the client's [Rate Card](/user/rate-card).
-3. **The Client Order status updates** -- The order moves to "Shipped" status.
-4. **Stock is deducted** -- The shipped items are removed from your inventory.
+1. **The Client Order status updates** -- The order moves to "Packed".
+2. **Billing Transactions are created** -- The system charges the packing fee, and each extra service you ticked, from the client's [Rate Card](/user/rate-card).
+
+When you create the Delivery Note:
+
+1. **Stock is deducted** -- The shipped items are removed from your inventory.
+2. **The Client Order moves to "Shipped"**.
+3. **The shipping fee is charged**.
+
+If a Delivery Note is cancelled, the order goes back to "Packed" and you can create a new one.
 :::
 
 ### Common Pack Task Problems
@@ -186,13 +202,12 @@ Always verify items before packing. The pack task is your last chance to catch m
 |---|---|
 | **Pending** | Task created, waiting to be started |
 | **In Progress** | Worker is currently working on it |
-| **Completed** | Task is done |
+| **Complete** | Task is done |
 | **Cancelled** | Task was cancelled |
 
 ## What Happens Next?
 
 After packing is complete:
-- The goods are ready for carrier pickup or delivery
-- The [Delivery Note](/user/reports) is available in the system
-- [Billing charges](/user/billing) for picking, packing, and shipping have been recorded
-- The [Client Order](/user/client-order) shows as "Shipped"
+- The goods are ready for carrier pickup or delivery, and the [Client Order](/user/client-order) shows as "Packed"
+- Create the Delivery Note when they leave. The order then shows as "Shipped"
+- [Billing charges](/user/billing) for picking, packing and shipping are recorded

@@ -85,6 +85,7 @@ export default withMermaid(defineConfig({
           text: 'Tools',
           collapsed: false,
           items: [
+            { text: 'Mobile App', link: '/user/mobile-app' },
             { text: 'Excel Import & Export', link: '/user/excel-import-export' },
             { text: 'Barcode & RFID', link: '/user/barcode-rfid' },
           ]

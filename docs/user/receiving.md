@@ -6,6 +6,10 @@
 
 This is one of the most important steps in the warehouse. Accurate receiving means accurate stock levels throughout the system.
 
+::: tip On the phone
+You can also receive goods from the [mobile app](/user/mobile-app#receive-goods).
+:::
+
 ## When Do You Use Receiving?
 
 When a delivery truck arrives at your dock and you need to:
@@ -59,7 +63,11 @@ For each item in the shipment, fill in:
 
 ![Receiving Form](/screenshots/user_receiving_form.jpg)
 
-### Step 6: Save and Submit
+### Step 6: Tick the extra services
+
+If you did extra work such as wrapping or labelling, tick it in the **Extra Services** table and check the quantity. The list comes from the client's [Rate Card](/user/rate-card), and each ticked service is charged when you submit. If the rate card has no extra services, the table is hidden.
+
+### Step 7: Save and Submit
 
 1. Click **Save** (Ctrl+S) to save your work
 2. Double-check all quantities and lot numbers
@@ -82,7 +90,7 @@ The system adds the received quantity to your staging warehouse. This is how ite
 For each item received, the system creates a [Putaway Task](/user/putaway). These tasks tell warehouse operators which bin to move the goods to. The bin is chosen based on the [Inventory Policy](/user/inventory-policy).
 
 **3. Creates a Billing Transaction**
-The system looks up the client's [Rate Card](/user/rate-card) and calculates the receiving charge. For example, 680 units at $0.50/unit = $340.00. This appears in [Billing](/user/billing).
+The system looks up the client's [Rate Card](/user/rate-card) and calculates the receiving charge. For example, 680 units at $0.50/unit = $340.00. This appears in [Billing](/user/billing). Each extra service you ticked gets its own charge.
 
 **4. Updates the ASN Status**
 The linked ASN status changes to "Received". This lets everyone know the shipment has arrived.

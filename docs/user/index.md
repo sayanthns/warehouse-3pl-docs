@@ -28,6 +28,7 @@ Whether you work on the warehouse floor, in the office, or manage operations, th
 | Pick and pack an order | [Picking & Packing](/user/pick-pack) |
 | Check billing charges | [Billing & Charges](/user/billing) |
 | View stock levels | [Reports & Stock Checks](/user/reports) |
+| **Work from a phone** (video and app download) | **[Mobile App](/user/mobile-app)** |
 | Export to Excel, or import ASNs and bins | [Excel Import & Export](/user/excel-import-export) |
 | Check barcode and RFID support | [Barcode & RFID](/user/barcode-rfid) |
 
@@ -58,7 +59,9 @@ Every warehouse operation follows this flow. The **Warehouse Job Record** sits a
 4. Client sends orders -- you create [Client Orders](/user/client-order)
 5. You group orders into a [Wave](/user/wave) and release it
 6. Operators [Pick & Pack](/user/pick-pack) the orders
-7. Goods ship out the door
+7. Goods leave -- you create the Delivery Note and the order is Shipped
+
+Operators can do steps 2, 3, 6 and 7 from the [mobile app](/user/mobile-app).
 
 ### End of Day
 

@@ -125,7 +125,7 @@ Each billable activity automatically creates a **Billing Transaction** — a sin
 | **Receiving** | Receiving submitted | Rate Card → Receiving rate × qty |
 | **Picking** | Pick Task completed | Rate Card → Pick rate × qty |
 | **Packing** | Pack Task completed | Rate Card → Pack rate × qty |
-| **Shipping** | Pack Task completed | Rate Card → Ship rate × per shipment |
+| **Shipping** | Delivery Note created from the Pack Task | Rate Card → Ship rate × per shipment |
 
 ### How billing flows
 
