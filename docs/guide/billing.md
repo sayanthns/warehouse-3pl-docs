@@ -45,7 +45,7 @@ A Rate Card defines the per-activity rates for a specific client. See [Master Da
 
 When a billable activity is completed, the system looks up the rate as follows:
 
-1. Find the **active Rate Card** for the client (Status Active, latest Effective From that is not after today)
+1. Find the **active Rate Card** for the client that is valid on the charge's **Transaction Date** (Status Active, date between Effective From and Effective To, latest Effective From first). For a past date with no such card, an **Expired** card is used if it has an Effective To on or after that date, or if a newer Active card started later
 2. Find the row in the Rate Card matching both the **Activity Type** and the **UOM**: Per Unit for Receiving, Picking and Packing, Per Order for Shipping
 3. Create the Billing Transaction with the **Rate** from that row
 4. If there is no matching row, or its rate and minimum charge are both 0, no Billing Transaction is created
@@ -59,7 +59,7 @@ A missing rate leaves no record, so the work goes unbilled. The user who complet
 The `monthly` scheduler event runs `create_minimum_charge_top_ups` in `warehouse_3pl/utils/billing.py` for the previous month:
 
 1. Add up the client's Billing Transactions for the **Billing Period**, per **Activity Type** and **UOM**
-2. Find the client's Rate Card in force on the last day of that month
+2. Find the client's Rate Card in force on the last day of that month, or else the last one that ended during the month
 3. If the total is below the row's **Minimum Charge**, create one Billing Transaction for the difference (Qty 1, dated the last day of the month, Source Doctype `Rate Card`)
 
 An activity with no charges in the month gets no top-up. Running the job again never adds a second top-up and never changes an existing one, so charges backdated after the job ran need a manual correction. If one client fails, the error goes to the Error Log and the other clients are still billed.
@@ -71,7 +71,7 @@ Rate Cards are versioned by **Effective From** date. To update rates for a clien
 1. Create a new Rate Card with the new rates
 2. Set the **Effective From** to the date the new rates take effect
 3. Set the **Status** to Active and save
-4. Leave the old Rate Card Active until the new one starts, then set it to **Expired** by hand. The app never changes the status itself
+4. Leave the old Rate Card Active until the new one starts, then set it to **Expired** by hand. The app never changes the status itself. A card with an **Effective To** date stops being used after that day, whatever its status
 
 ---
 

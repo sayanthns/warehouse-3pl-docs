@@ -27,7 +27,7 @@ Click the **+ Add Rate Card** button.
 - **Client** -- Choose which client this rate card is for.
 - **Rate Card Name** -- Give it a name. Example: "FreshFoods 2026 Rates"
 - **Effective From** -- The date these rates start. Example: "2026-01-01"
-- **Effective To** -- (Optional) The date these rates end. Leave blank if there is no end date.
+- **Effective To** -- (Optional) The last day these rates are used. Leave blank if there is no end date.
 
 ### Step 4: Add Rate Card Lines
 
@@ -64,7 +64,7 @@ Here is what a complete rate card might look like:
 
 ### Step 5: Activate the Rate Card
 
-Set the **Status** field to **Active**. The system uses the active card with the latest **Effective From** date that has already started.
+Set the **Status** field to **Active**. The system uses the active card that is valid on the date of the work. If several are valid, it uses the one with the latest **Effective From** date. Work entered late gets the prices of its own date.
 
 ### Step 6: Save
 
@@ -75,6 +75,8 @@ To change prices, create a new rate card with a new **Effective From** date and 
 :::
 
 ::: warning
+An active card stops being used after its **Effective To** date. Create the next card before that date.
+
 If a client has no active rate card, the system creates no charges and shows an orange **Charge not created** message when work is completed. The same happens if an activity is missing from the rate card or uses the wrong unit. Use **Per Unit** for Receiving, Picking and Packing, and **Per Order** for Shipping. If an activity is free for this client, add it with rate 0 and no message appears.
 :::
 
