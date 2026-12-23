@@ -132,6 +132,13 @@ If you expected 500 units but got 550:
 2. The system will note the overage
 3. Submit as normal -- the system records the actual quantity
 
+### Wrong quantity on a submitted receiving
+
+1. Click **Cancel** on the receiving. Its stock, open putaway tasks and charges are reversed
+2. Click **Amend**, enter the correct quantity, then save and submit. The charges are created again
+
+If a charge is on a draft invoice, delete that invoice or remove the row first. If it was already invoiced, the system adds a correction that lowers the client's next invoice.
+
 ## What Happens Next?
 
 After receiving is complete:

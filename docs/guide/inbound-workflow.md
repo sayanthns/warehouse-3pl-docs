@@ -107,7 +107,7 @@ A **Billing Transaction** is automatically created for the Receiving activity:
 ![Receiving Form](/screenshots/user_receiving_form.jpg)
 
 ::: warning
-Once submitted, the Receiving cannot be edited. If you need to correct quantities, create an Amendment or a separate Receiving for the difference. The ASN status will update automatically.
+Once submitted, the Receiving cannot be edited. If you need to correct quantities, cancel it and click **Amend**, or create a separate Receiving for the difference. Cancelling also removes its charges. The ASN status will update automatically.
 :::
 
 ### Receiving vs ASN Discrepancies

@@ -105,7 +105,7 @@ Fix the client's rate card first. Charges for new work will then be created. For
 
 ### How do I correct a wrong charge?
 
-Billing transactions are linked to their source documents. If the source document was wrong (e.g., wrong received quantity), correct the source document. If you need to adjust a charge manually, contact your system administrator.
+Billing transactions are linked to their source documents. If the source document was wrong (e.g., wrong received quantity), correct the source document. When you cancel a [Receiving](/user/receiving), its charges are removed. Charges that were already invoiced get a correction with a negative quantity, which goes on the client's next invoice. If you need to adjust a charge manually, contact your system administrator.
 
 ### Can I create a billing transaction by hand?
 

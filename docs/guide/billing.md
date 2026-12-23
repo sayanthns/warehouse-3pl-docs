@@ -142,6 +142,8 @@ Storage charges are included only if you set **Warehouse Job** on them. Minimum 
 
 ::: info
 A correction with a negative **Qty** goes on the invoice with a negative rate. ERPNext accepts it only when **Allow Negative rates for Items** is on in **Selling Settings**.
+
+Cancelling a Receiving deletes its charges that are not invoiced. For invoiced charges it adds a correction in the same **Billing Period** as the charge. If the client gets a credit note instead, delete the correction. A minimum charge that was already added for that month does not change.
 :::
 
 ### Planned: Automated Invoice Generation
