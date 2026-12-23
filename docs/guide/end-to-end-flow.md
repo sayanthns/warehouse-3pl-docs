@@ -26,7 +26,7 @@ Before any warehouse activity can happen, a manager must configure five things. 
 | 4 | **Set Up Warehouses** | Warehouse list | Create zones (Frozen, Ambient, etc.) with Locations (bins) |
 | 5 | **Create Inventory Policy** | Inventory Policy | Set FIFO/FEFO/LIFO, putaway strategy, QC rules per client |
 | 6 | **Create Rate Card** | Rate Card | Set per-activity rates: receiving, pick, pack, ship, storage |
-| 7 | **Link Rate Card to Client** | Customer form | Set "Active Rate Card" field on the customer |
+| 7 | **Activate the Rate Card** | Rate Card | Set Status to Active. Billing finds the card by its Client, so no link on the customer is needed |
 
 ::: info
 See [Master Data Setup](/guide/master-data) for detailed field-by-field instructions.

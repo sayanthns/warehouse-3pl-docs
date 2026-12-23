@@ -119,4 +119,3 @@ After creating a rate card:
 
 - The system will use it to calculate charges for all [Billing Transactions](/user/billing)
 - You can view charges in the [Billing & Charges](/user/billing) page
-- The rate card link will appear on the [Client record](/user/client-setup) under "Active Rate Card"

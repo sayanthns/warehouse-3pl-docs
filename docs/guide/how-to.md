@@ -99,17 +99,17 @@ All Stock Entries for damaged goods are at $0 value (same as normal stock). Clie
 
 ## How to Process a Rush Order
 
-Rush orders bypass the normal wave batching process and are picked and shipped immediately.
+Put a rush order in its own Wave, so it does not wait for other orders.
 
 ### Steps
 
 1. **Create a Client Order** with **Priority = Urgent**
 2. **Submit the Order** — inventory is allocated immediately
-3. **Skip Wave creation** — for rush orders, you can release directly:
-   - Open the Client Order
-   - Click **Direct Release** (bypasses Wave)
-   - This creates Pick Tasks directly without a Wave
-4. **Notify the team** — Rush Pick Tasks appear at the top of the pick queue (sorted by priority)
+3. **Create a Wave with only this order**:
+   - On the Client Order, click **Actions → Create Wave**
+   - Keep **Picking Strategy** = Single Order and save
+   - Click **Release Wave**. This creates the Pick Task
+4. **Notify the team** — in the [mobile app](/user/mobile-app), urgent orders are at the top of the Pick list. The Pick Task list on the desktop is not sorted by priority
 5. **Operator picks immediately** — complete Pick Tasks as fast as possible
 6. **Pack and ship** — complete Pack Task and arrange priority carrier pickup
 

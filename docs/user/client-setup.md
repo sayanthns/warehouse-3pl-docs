@@ -72,7 +72,7 @@ After creating a client, you will want to set up these items next:
 
 ### Active Rate Card
 
-Once you create a [Rate Card](/user/rate-card) for this client, it will show here. The active rate card tells the system how much to charge for each activity (receiving, storage, picking, etc.).
+This field is for reference only. You can select the client's [Rate Card](/user/rate-card) here, but the system does not fill it in, and changing it does not change any price. Charges use the client's rate card with Status **Active** that is valid on the date of the work.
 
 ### Portal User
 

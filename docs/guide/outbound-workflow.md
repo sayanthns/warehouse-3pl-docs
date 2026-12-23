@@ -43,7 +43,7 @@ A **Client Order** is the 3PL's equivalent of a sales order — it represents a 
 | Carrier | No | Shipping carrier (FedEx, UPS, etc.) |
 | Service Level | No | Shipping speed |
 | Client Reference | No | Client's own order ID / PO number |
-| Priority | No | Normal / Rush / Critical |
+| Priority | No | Urgent / High / Normal / Low |
 | Items | Yes | Line items with qty |
 
 ![Client Order Form](/screenshots/user_order_form.jpg)

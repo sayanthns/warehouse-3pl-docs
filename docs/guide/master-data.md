@@ -24,7 +24,7 @@ A 3PL client is a standard ERPNext **Customer** with the `is_3pl_client` flag en
 2. Fill in the standard customer fields (Customer Name, Customer Group, Territory)
 3. Enable the **Is 3PL Client** checkbox
 4. Set a short **Client Code** (used in document numbering, e.g., `TGEAR` for TechGear Inc)
-5. Leave **Default Rate Card** blank for now — you will link it after creating the rate card
+5. Leave **Active Rate Card** blank. It is for reference only and does not affect billing
 
 ### Key Fields
 
@@ -34,7 +34,7 @@ A 3PL client is a standard ERPNext **Customer** with the `is_3pl_client` flag en
 | Customer Group | Yes | Use "3PL Client" group for easy filtering |
 | Is 3PL Client | Yes | Must be checked — enables 3PL features |
 | Client Code | Yes | Short 4–6 char code, used in document IDs |
-| Default Rate Card | No | Link after Rate Card is created |
+| Active Rate Card | No | For reference only. Billing uses the client's [Rate Card](#step-7-create-rate-card) that is valid on the date of the work |
 
 ![Client Form](/screenshots/user_client_form.jpg)
 
@@ -222,13 +222,14 @@ A Rate Card defines the service rates charged to a specific client. Each billabl
 1. Go to **Warehouse 3PL → Rate Card → New**
 2. Set **Client** (the 3PL customer this rate card applies to)
 3. Set **Effective From** date
-4. Add rows in the **Rate Items** table — one row per activity type:
+4. Add rows in the **Rate Lines** table — one row per activity type:
    - **Activity Type**: select from dropdown
    - **Rate**: charge amount
    - **Minimum Charge** (optional): least amount billed per month when the activity is used. See [Monthly Minimum Charge](/guide/billing#monthly-minimum-charge)
    - **UOM**: unit of measure (Per Unit, Per Order, Per Pallet, etc.)
 5. Set **Status** to Active and save. A Draft card is not used for billing
-6. Go back to the Customer record and link this Rate Card as **Default Rate Card**
+
+Billing finds the card by its **Client**, so you do not need to link it on the Customer. The Customer's **Active Rate Card** field is for reference only.
 
 ![Rate Cards](/screenshots/user_ratecard_list.jpg)
 
