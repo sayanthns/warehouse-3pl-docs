@@ -82,7 +82,7 @@ Each Billing Transaction record captures:
 | Field | Description |
 |-------|-------------|
 | Client | The 3PL client being charged |
-| Warehouse Job | Job the charge belongs to. Filled automatically for Receiving charges only, when the Receiving has a job |
+| Warehouse Job | Job the charge belongs to. Filled automatically from the Receiving, or from the Client Order for Pick, Pack and Ship charges, when that document has a job |
 | Activity Type | What was done |
 | Source Doctype | What created the charge: Receiving, Pick Task, Pack Task, or Rate Card for a minimum charge top-up |
 | Source Name | ID of the source document |
@@ -92,8 +92,8 @@ Each Billing Transaction record captures:
 | UOM | Per Unit, Per Order, Per Pallet, etc. |
 | Rate | Rate from the Rate Card at the time of billing |
 | Amount | Qty × Rate (for a minimum charge top-up, the difference to the minimum) |
-| Invoiced | Tick by hand once the charge is on an invoice |
-| Sales Invoice | Read-only link. The app does not fill it yet |
+| Invoiced | Ticked by the app when an [invoice made from the job](#invoice-from-a-job) is submitted. For any other invoice, tick it by hand |
+| Sales Invoice | Invoice that billed the charge. Filled by the app for invoices made from the job |
 
 ![Billing Transaction List](/screenshots/user_billing_list.jpg)
 
@@ -130,12 +130,18 @@ Create it after the 1st, so that [minimum charge top-ups](#monthly-minimum-charg
 
 ### Invoice from a Job
 
-On a Warehouse Job Record, **Create → Sales Invoice** opens a new invoice with the Billing Transactions linked to that job.
+On a Warehouse Job Record, **Create → Sales Invoice** opens a new invoice with the job's charges that are not invoiced yet, one line per charge.
 
-::: warning
-Check this invoice before you submit it:
-- Picking, Packing and Shipping charges are not linked to the job, so they are missing. Add them by hand
-- Charges that are already invoiced are included again. Remove them
+- **Submitting** the invoice ticks **Invoiced** and fills **Sales Invoice** on each charge
+- **Cancelling** it clears both, so the charges can be invoiced again
+- A line you remove before submitting stays unbilled and appears on the job's next invoice
+- A charge can be on one submitted invoice only. If two drafts contain the same charge, the second cannot be saved or submitted after the first is submitted
+- A credit note does not release the charges. To bill the work again, add a new charge
+
+Storage charges are included only if you set **Warehouse Job** on them. Minimum charge top-ups are not linked to a job, so add them to the monthly invoice.
+
+::: info
+A correction with a negative **Qty** goes on the invoice with a negative rate. ERPNext accepts it only when **Allow Negative rates for Items** is on in **Selling Settings**.
 :::
 
 ### Planned: Automated Invoice Generation

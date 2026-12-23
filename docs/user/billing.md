@@ -130,5 +130,5 @@ This is the easiest way to check if a job is profitable.
 
 Billing transactions feed into your invoicing process:
 - At the end of the billing period, review all transactions for each client
-- Generate an invoice based on the total charges
+- Generate an invoice based on the total charges. For one job, open the Job Record and click **Create > Sales Invoice**: it lists the job's charges that are not invoiced yet
 - Share with the client for payment

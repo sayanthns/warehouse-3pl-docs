@@ -61,7 +61,7 @@ The dashboard shows:
 |------|--------------|
 | **Stock In** | Total units received into the warehouse for this job |
 | **Stock Out** | Total units shipped out (via Delivery Notes) |
-| **Revenue** | Total billing charges from all Billing Transactions |
+| **Revenue** | The job's Sales Invoices, plus charges that are not on one of them yet |
 | **Gross Profit** | Revenue minus costs (Purchase Invoices linked to this job) |
 
 ### Linked document badges

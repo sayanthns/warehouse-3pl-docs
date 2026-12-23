@@ -140,9 +140,12 @@ Open the Job Record → **Financials** tab → Click **Fetch Linked Vouchers** t
 | Voucher Type | Voucher No | Amount |
 |-------------|-----------|--------|
 | Billing Transaction | BT-00001 | $150.00 (Receiving) |
-| **Total Revenue** | | **$150.00** |
+| Billing Transaction | BT-00002 | $50.00 (Pick) |
+| Billing Transaction | BT-00003 | $100.00 (Pack) |
+| Billing Transaction | BT-00004 | $50.00 (Ship) |
+| **Total Revenue** | | **$350.00** |
 
-Only Receiving charges are linked to the job. Find Pick, Pack and Ship charges in the Billing Transaction list, filtered by client.
+Pick, Pack and Ship charges appear here when the Client Order has a **Warehouse Job**. Once charges are invoiced from the job, revenue counts the invoice and not the charges again.
 
 ---
 
